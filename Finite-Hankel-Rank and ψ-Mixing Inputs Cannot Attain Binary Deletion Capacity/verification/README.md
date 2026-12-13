@@ -43,7 +43,7 @@ For the operational meaning of capacity, see [Paper](../BDC/Paper.lean) and the 
 
 ## Check a checkout
 
-Run these commands at the repository root with elan, Bash, Python 3 and `shasum` available.
+Run these commands in the [project directory](../README.md) containing `lakefile.toml`. They require elan, Bash, Python 3 and `shasum`.
 
 ```sh
 shasum -a 256 -c verification/library.sha256
