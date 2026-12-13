@@ -1,6 +1,6 @@
 # Manuscript index and verification
 
-The tables cover 20 numbered items in [tit.pdf](../tit.pdf) and 7 in [isit-en.pdf](../isit-en.pdf). Each row links to one starting point in the namespace `BDC`. Some equations introduce definitions or combine several lemmas. The [full cross-reference](manuscript.tsv) lists all 112 item-to-declaration links, including supporting results and definitions. The same declaration can appear in both papers.
+The tables cover 20 numbered items in [tit.pdf](../pdf/tit.pdf) and 7 in [isit-en.pdf](../pdf/isit-en.pdf). Each row links to one starting point in the namespace `BDC`. Some equations introduce definitions or combine several lemmas. The [full cross-reference](manuscript.tsv) lists all 112 item-to-declaration links, including supporting results and definitions. The same declaration can appear in both papers.
 
 For the operational meaning of capacity, see [Paper](../BDC/Paper.lean) and the [explicit specifications](Manuscript.lean). For the periodic reference law and the signed example with arbitrary nonnegative terminal columns, see [RevisionGate](RevisionGate.lean).
 

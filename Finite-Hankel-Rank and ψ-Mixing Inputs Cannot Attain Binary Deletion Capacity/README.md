@@ -6,8 +6,8 @@ For every deletion probability $0 < d < 1$, a stationary binary input with **fin
 
 | Manuscript | Pages | References | Coverage |
 | --- | ---: | ---: | --- |
-| [Full paper · tit.pdf](tit.pdf) | 28 | 46 | Proofs, examples, the retained process and extensions to nonstationary inputs |
-| [Conference paper · isit-en.pdf](isit-en.pdf) | 5 | 21 | A condensed proof of nonattainment and the fixed-rank gap |
+| [Full paper · tit.pdf](pdf/tit.pdf) | 28 | 46 | Proofs, examples, the retained process and extensions to nonstationary inputs |
+| [Conference paper · isit-en.pdf](pdf/isit-en.pdf) | 5 | 21 | A condensed proof of nonattainment and the fixed-rank gap |
 
 [LaTeX sources and build instructions for both manuscripts](latex/README.md)
 
