@@ -1,0 +1,25 @@
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{0.94mm}
+\begin{picture}(142,31)
+\put(3,18){\line(1,0){136}}
+\put(3,9){\line(1,0){136}}
+\multiput(3,9)(36,0){2}{\line(0,1){9}}
+\put(54,9){\line(0,1){9}}
+\put(88,9){\line(0,1){9}}
+\put(103,9){\line(0,1){9}}
+\put(139,9){\line(0,1){9}}
+\put(21,13){\makebox(0,0){\footnotesize left exterior}}
+\put(46.5,13){\makebox(0,0){\footnotesize buffer}}
+\put(71,13){\makebox(0,0){\footnotesize core $J\to V$}}
+\put(95.5,13){\makebox(0,0){\footnotesize buffer}}
+\put(121,13){\makebox(0,0){\footnotesize right exterior}}
+\put(39,23){\vector(-1,0){24}}
+\put(103,23){\vector(1,0){24}}
+\put(39,27){\makebox(0,0){\footnotesize old cut $t_\mathrm{L}$}}
+\put(103,27){\makebox(0,0){\footnotesize old cut $t_\mathrm{R}$}}
+\put(71,3){\makebox(0,0){\footnotesize the raw exterior stays fixed; only the indicated cell (core and both buffers) changes}}
+\end{picture}
+\caption{A single buffered edit. The arrows show the direction in which each old cut is estimated, away from the core on which the edit conditions. The boxes describe raw coordinates; no boxes, cuts, or flags are transmitted with the trace.}
+\label{fig:buffer}
+\end{figure}

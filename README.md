@@ -7,6 +7,8 @@ For every deletion probability $0 < d < 1$, a stationary binary input with **fin
 | [Full paper · tit.pdf](tit.pdf) | 28 | 46 | Proofs, examples, the retained process and extensions to nonstationary inputs |
 | [Conference paper · isit-en.pdf](isit-en.pdf) | 5 | 21 | A condensed proof of nonattainment and the fixed-rank gap |
 
+[LaTeX sources and build instructions for both manuscripts](Finite-Hankel-Rank%20and%20%CF%88-Mixing%20Inputs%20Cannot%20Attain%20Binary%20Deletion%20Capacity)
+
 The titles in the bibliographies link to source records where available. Both papers are manuscripts.
 
 ## Read the formalization

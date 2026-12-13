@@ -1,0 +1,95 @@
+\section{A buffered perturbation strictly increases the rate}\label{sec:gain}
+A zero-rate input is already strictly suboptimal: the binary deletion channel satisfies $C(d)\ge (1-d)/9>0$ \cite{MitzenmacherDrinea}. Assume $R(P)>0$. Both raw letters occur, so Lemma~\ref{lem:tracecomparisons} gives full support of $Q_m$.
+For a deterministic raw word $w$ of length $m$ define the length-free score
+\[
+  D_m(w)=\mathbb E[-\log_2 Q(Y_w)]-H(Y_w),
+       \qquad Y_w\sim W_m(\,\cdot\,\mid w).
+\]
+It is \emph{not} a divergence on a disjoint union of lengths. If $\pi$ is any law on raw $m$-words and $\pi_Y=\pi W_m$, the information-radius identity \cite{Radius} with the probability reference \eqref{eq:proper-ref} reads
+\begin{equation}\label{eq:radius}
+ I(\pi;W_m)=\mathbb E_\pi D_m+H(\operatorname{Bin}(m,r))-D(\pi_Y\Vert Q_m).
+\end{equation}
+Indeed $D(W_m(\cdot\mid w)\Vert Q_m)=D_m(w)+H(b_m)$, since the trace length has law $b_m$ in every row. Averaging over $w$ and inserting the output marginal inside the logarithm gives \eqref{eq:radius}. All terms are finite.
+
+\subsection{Unbounded same-length score contrast}
+Let $A_m=\mathbb E_P[-\log Q(Y_m)]$ and $B_m=\mathbb E_PH(Y_m\mid X=x)$. Two-sided product comparison for $Q$ gives a uniformly bounded absolute additive defect for $A_m$ by cutting any raw window into two pieces and using stationarity. For the row entropy the split traces, given $X=x$, are independent, and their concatenation together with the survivor count before the split recovers both traces. Therefore the defect of $B_m$ is exactly the expected conditional cut entropy, nonnegative and uniformly bounded by \eqref{eq:cut-tail}. A sequence $F_m$ with $|F_{n+m}-F_n-F_m|\le B$ is of the form $F_m=mF_\infty+O(B)$: apply subadditivity to $F_m+B$ and superadditivity to $F_m-B$, or compare with arbitrarily many repetitions of a fixed block length. In \eqref{eq:radius}, for the stationary input, \eqref{eq:dominance} with no phase conditioning gives
+$0\le D(P_{Y_m}\Vert Q_m)\le H(\operatorname{Bin}(m,r))$. The slope of $A_m-B_m$ is therefore $R(P)$ and
+\begin{equation}\label{eq:meanrow}
+ \mathbb E_P D_m(X)=mR(P)+O(1).
+\end{equation}
+This holds also in a fixed phase, with the same slope. Moving one endpoint a bounded number of raw positions adds only $O(1)$ to cross-entropy by the retained product bound and the finite maximum per-letter score (as $Q(ya)\ge K^{-1}Q(y)Q(a)$). The change in row entropy is bounded by the entropy of a bounded-length trace plus the logarithm of its number of possible lengths, also $O(1)$. Two length-$m$ windows in different phases can be coupled by shifting by at most $p-1$ sites in the same phased infinite process; compare both with their overlap. Averaging over phases proves \eqref{eq:meanrow} in each.
+
+Fix a phase and work on its aligned block alphabet. The lower comparison in \eqref{eq:qp} implies the fixed-gap specification property of its support in the sense of \cite[Sec.~2]{Pavlov}. The synchronizing-word argument of Bertrand \cite{Bertrand} gives the periodic word we need. We include the construction. For nonempty allowed words $u,v$, let $B(u,v)$ be the set of connectors of a fixed admissible length. All such sets are nonempty. Choose $u_0,v_0$ minimizing the cardinality and $b\in B(u_0,v_0)$. For allowed $Lu_0$ and $v_0R$, the set $B(Lu_0,v_0R)$ is a nonempty subset of $B(u_0,v_0)$, so minimality forces equality. Thus $w=u_0bv_0$ is synchronizing, meaning that $Lw$ and $wR$ allowed together imply $LwR$ allowed. Choose $c$ with $wcw$ allowed. Repeated synchronization shows that $(wc)^j w$ is allowed for every $j\ge1$. In raw bits the period word $v=wc$ has length $l>0$ divisible by $p$, even if the connector length is zero. Every $v^j$ has positive probability in the chosen phase. No positive mass for the infinite periodic point is required.
+
+Let $P_{\rm per}$ be the uniform average over the $l$ raw shifts of the periodic point, and put $Q_{\rm per}=T_rP_{\rm per}$. Index the bits of $v$ cyclically. For a uniform initial index $I_0$ independent of the waits, set $I_i=I_{i-1}+G_i\bmod l$. The definition of retained time gives the exact cylinder identity
+\[
+ Q_{\rm per}(y)=\Pr\{v_{I_1}\cdots v_{I_k}=y\},\qquad k=|y|.
+\]
+The next index has a distribution uniformly comparable with the uniform law after any history, since every residue of $G_i$ has positive probability. Hence $Q_{\rm per}$ has two-sided product bounds. For $m=jl$, the cross-entropies of $Y_{v^j}$ against $Q_{\rm per}$ and $Q$ are each linear in $m$ up to $O(1)$ by the bounded-defect argument applied to concatenated periods. All logarithms are taken on the row support.
+
+The following estimate supplies the logarithmic part of the row entropy:
+\begin{equation}\label{eq:periodic-atom}
+ W_m(y\mid v^j)\le \frac{C_v}{\sqrt{|y|+1}}Q_{\mathrm{per}}(y).
+\end{equation}
+Write each geometric wait as $G_i=U_i+lV_i$ with residue $1\le U_i\le l$. The joint law factors as
+\[
+ \Pr(U_i=a,V_i=b)=\frac{rd^{a-1}}{1-d^l}\,(1-d^l)d^{lb},
+ \qquad 1\le a\le l,\quad b\ge0.
+\]
+Thus the quotients are i.i.d.\ geometric and independent of the residues. In the cylinder identity we can replace each $G_i$ by $U_i$ without changing any $I_i$. In particular the first $k$ residues determine the first $k$ output letters for a fixed raw start. Conditional on these residues and on the next waiting time, the stopping condition $m-G_{k+1}<\sum_{i=1}^k G_i\le m$ restricts the sum of the $k$ quotients to at most $1+G_{k+1}/l$ integer values. This negative-binomial sum has maximum atom $O_v((k+1)^{-1/2})$. Indeed, Fourier inversion bounds its point probabilities by the normalized integral of $|\varphi(\theta)|^k$, where the geometric characteristic function satisfies $|\varphi(\theta)|\le\exp(-c_v\theta^2)$ on $[-\pi,\pi]$. Average over $G_{k+1}$, which has finite mean, and then over the first $k$ residues spelling $y$. Their probability for a fixed start is at most $lQ_{\rm per}(y)$. This proves \eqref{eq:periodic-atom}, including $k=0$ after adjusting the constant.
+
+It follows that the divergence of $W_m(\cdot\mid v^j)$ to $b_m(|y|)Q_{\mathrm{per}}(y)$ is $O(1)$, because $H(\operatorname{Bin}(m,r))-\frac12\mathbb E\log(\operatorname{Bin}(m,r)+1)=O(1)$; this last upper bound follows from binomial variance and the exponential lower tail for its count. The divergence is also nonnegative. From the cross-entropy linearity and the binomial entropy estimate \cite{BinEntropy} $H(\operatorname{Bin}(m,r))=\frac12\log m+O(1)$ (the lower bound follows from the maximum binomial atom and the upper bound from its variance), we obtain
+\begin{equation}\label{eq:periodic-row}
+ D_m(v^j)=m a_v-\tfrac12\log m+O(1)
+\end{equation}
+for a constant $a_v$. The absolute difference between \eqref{eq:meanrow} and \eqref{eq:periodic-row} grows linearly if their slopes differ and logarithmically otherwise. Both scores lie between the smallest and largest supported scores in the chosen phase. Hence for every threshold $T>0$ there is a length $m=jl$ and a pair $J,V$ supported in that phase at that \emph{same} length with $D_m(V)-D_m(J)>T$. The length can depend on $T$.
+
+For example, if the retained reference is independent Bernoulli of bias $0<q<1$, the all-zero raw word gives
+$D_m(0^m)=-rm\log(1-q)-H(\operatorname{Bin}(m,r))$ exactly. All randomness in this row is in the visible length $|Y_m|$. When several traces are concatenated, their individual lengths and internal boundaries can remain uncertain even though the total length is known. The periodic-row argument extends the half-logarithmic term to an arbitrary supported periodic pattern.
+
+For fair independent input, $P_{Y_m}=Q_m$ exactly, so the score contrast between the all-zero word and the source mean is $rm-I(P_m;W_m)$. In the two-bit experiment, a single survivor conveys $1/2$ bit on average and two survivors convey two bits. Thus $I(P_2;W_2)/2=r-rd/2$, and the contrast is at least $mrd/2$ for even $m$ by subadditivity. The logarithmic term is needed in the general argument precisely when the two asymptotic slopes happen to coincide.
+
+\subsection{Exact cost of sequential buffered edits}
+Fix a phase $s$, the buffer $L$ of Lemma~\ref{lem:buffers} and $0<\epsilon<1$ before selecting the cores. For any distinct supported $J,V$ of common length $m$ divisible by $p$, put $w=m+2L$. Tile $n=kw$ sites from phase $s$ with $k$ consecutive cells of width $w$. Since $p$ divides both $L$ and $w$, every cell and core starts at $s$. Write $p_J=P_s(J)$, $p_V=P_s(V)$ and $\theta=\epsilon\min(1,p_V/p_J)$. Visit each cell once. On $J$, toss a fresh probability-$\theta$ coin. On success replace $J$ by $V$ and draw both buffers jointly from $P_{s,n}$ given the \emph{current} exterior and $V$. Otherwise do nothing. Lemma~\ref{lem:buffers} ensures feasibility. Resampling from the reference law keeps every edited word in its support. Conversely the law after $j$ steps dominates $(1-\theta)^jP_{s,n}$, so every original word retains positive mass. An unvisited core still equals the original core. Given the entire old word $X$, the edit probability at core interval $I$ is $\theta\mathbf 1_{\{X_I=J\}}$, hence $\theta p_J$ on average.
+
+Let $\nu$ be the current law and decompose $D(\nu\Vert P_{s,n})$ by exterior, by whether the core is in the union $\{J,V\}$, by its actual member, and then by its buffers. Given the exterior let $a$ be the current union mass, $u$ the current relative mass of $J$, $v_0$ the analogous reference relative mass, and $u_*=p_J/(p_J+p_V)$. On positive-mass exteriors, support equality and Lemma~\ref{lem:buffers} give $a>0$ and $0<u,v_0<1$. Zero-mass exteriors contribute zero. The exterior and union probabilities are unchanged. The buffer divergence contribution cannot increase: some $J$ mass disappears, and the $V$ buffer conditional becomes a mixture with the precise conditional reference law, with which relative entropy is convex. The change in the binary divergence of the core member is
+\[
+ \mathbb E\!\left[a\!\int_{1-\theta}^{1}
+       u\{\operatorname{logit}_2(v_0)-\operatorname{logit}_2(zu)\}\,dz\right].
+\]
+The buffer comparison gives $\lvert\operatorname{logit}_2(v_0)-\operatorname{logit}_2(u_*)\rvert\le C_0=\log_2(U/\ell)$, uniformly even when $p_J$ or $p_V$ is tiny. Under the exterior law weighted by $a/(p_J+p_V)$, the mean of $u$ is $u_*$: the unvisited core still has masses $p_J,p_V$. The function $u\mapsto u\operatorname{logit}_2(zu)$ is convex for $u\in[0,1]$ and $0<z<1$ (differentiate $u\log u-u\log(1-zu)+u\log z$), so Jensen gives an upper bound on this change by
+\[
+ p_J\int_{1-\theta}^1
+ \bigl(C_0+\operatorname{logit}_2(u_*)-\operatorname{logit}_2(zu_*)\bigr)\,dz
+ \le C_1\theta p_J.
+\]
+In fact $C_1$ can be taken as $C_0+\log_2((1+\epsilon)/(1-\epsilon))$: for $z\in[1-\theta,1]$, the logit difference is $\log_2(1/z)+\log_2(1+(1-z)u_* /(1-u_*))$, and $\theta\le\epsilon$, $\theta u_* /(1-u_*)\le\epsilon$. Here $0\log 0=0$ by continuity, and the logarithmic endpoint at $z=1$ is integrable even for $u=1$. At $k$ cells the total relative entropy is at most $kC_1\theta p_J$. If the buffer comparison is $1+O(\epsilon)$ one obtains the stronger $O(\epsilon\,k\theta p_J)$, but the proof only needs the bounded cost shown.
+
+\subsection{Compare ordinary, unmarked traces}
+For fixed old and edited words $x,x'$ and the actual edit set, place deterministic raw cuts at the two boundaries of each edited padded cell, omitting duplicate cuts. For a fixed old word $x$ with pieces $x_i$, let $Y_i$ be their independent traces, $Y$ their concatenation, and $\mathbf C$ the vector of internal cumulative output cuts. The tuple $(Y_i)_i$ and the pair $(Y,\mathbf C)$ determine each other. Hence
+\[
+ \sum_i H(Y_i\mid x_i)=H(Y,\mathbf C\mid x)
+     =H(Y\mid x)+H(\mathbf C\mid Y,x).
+\]
+The last term is at most the sum of the old cut entropies $h_t(x)=H(C_t\mid Y,X=x)$. The new row entropy is at most the sum of its piece entropies. Unchanged pieces cancel. Each cut costs at most $\log_2 K$ in cross-entropy for each row by Lemma~\ref{lem:tracecomparisons}. Let $B_L$ bound the change in either core score on adding both buffers, by the finite-end argument above. For edit set $F$ with distinct internal cuts $T(F)$, this gives
+\[
+ D_n(x')-D_n(x)\ge |F|\bigl[D_m(V)-D_m(J)-2B_L-4\log_2 K\bigr]
+                     -\sum_{t\in T(F)}h_t(x).
+\]
+
+In expectation these old costs are at most $C_{\mathrm{seam}}\theta p_J$ per boundary: the left boundary uses a left-oriented test and the right a right-oriented test; the core lies beyond its buffer on the opposite side. Multiply each old row entropy by the original core indicator and average the fresh coin. Equation~\eqref{eq:oldseam} applies before conditioning on an edit pattern. Shared cuts may be charged twice. Since $\E|F|=k\theta p_J$, taking $C_2=2B_L+4\log_2 K+2C_{\mathrm{seam}}$ gives for the final law $\nu'$
+\[
+ \mathbb E_{\nu'}D_n-\mathbb E_{P_{s,n}}D_n
+ \ge k\theta p_J\{D_m(V)-D_m(J)-C_2\}.
+\]
+It remains to pay for the difference between the edited output law and its reference. By data processing and \eqref{eq:dominance},
+\[
+ D(\nu'_Y\Vert Q_n)\le D(\nu'\Vert P_{s,n})+\log_2 p+
+                H(\operatorname{Bin}(n,r)).
+\]
+Indeed expand the divergence relative to the reference unmodified output and use pointwise $P_{s,Y_n}(y)/Q(y)\le p$; the trace length under \emph{any} raw law is binomial. In \eqref{eq:radius} this binomial entropy cancels. Using \eqref{eq:meanrow},
+\[
+ I(\nu';W_n)\ge nR(P)-O(1)+
+     k\theta p_J\{D_m(V)-D_m(J)-C_2-C_1\}.
+\]
+The constants are uniform in phase, cores, length and $k$. For each chosen phase and $\epsilon$, the score contrast supplies a fixed pair with positive bracket. The excess over $kwR(P)$ then grows linearly in $k$. For any length $n$, edit the covering grid of $k=\lceil n/w\rceil$ cells and take its first $n$ raw bits as the candidate $\nu'_n$. Revealing the split traces bounds the full mutual information by the prefix mutual information plus $kw-n<w$ bits from the suffix. Thus $I(\nu'_n;W_n)-nR(P)>H(\Bin(n,r))$ for every sufficiently large $n$, since $H(\Bin(n,r))\le\log_2(n+1)$. Concatenate independent blocks of law $\nu'_n$ and choose the initial position uniformly. Hiding their output lengths costs at most $H(\Bin(n,r))$ per block, so this stationary source has rate strictly above $R(P)$. This proves Theorem~\ref{th:comparison}.

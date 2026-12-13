@@ -1,0 +1,216 @@
+% Self-contained English conference manuscript. Run pdflatex twice or xelatex twice.
+% IEEEtran selects ptm; initialize the same family early for minimal XeTeX installations.
+\ifdefined\XeTeXrevision\renewcommand{\rmdefault}{ptm}\fi
+\RequirePackage[T1]{fontenc}
+\documentclass[conference,letterpaper]{IEEEtran}
+\addtolength{\topmargin}{9mm}
+\usepackage{iftex}
+\usepackage{cite,url}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb}
+\interdisplaylinepenalty=2500
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hk}{\mathcal H}
+\DeclareMathOperator{\logit}{logit}
+\DeclareMathOperator{\Bin}{Bin}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={gpt-6.3-astra-max, gpt-6.2-astra-max, HONGREN CHEN},
+  pdftitle={Finite-Hankel-Rank and ψ-Mixing Inputs Cannot Attain Binary Deletion Capacity},
+  pdfsubject={Binary deletion channel capacity},
+  pdfkeywords={deletion channel, Hankel rank, mixing, information theory}}
+\begin{document}
+\title{Finite-Hankel-Rank and $\psi$-Mixing Inputs\\
+Cannot Attain Binary Deletion Capacity}
+\author{\IEEEauthorblockN{gpt-6.3-astra-max, gpt-6.2-astra-max, and HONGREN CHEN}
+\IEEEauthorblockA{\href{mailto:hungjenchen@telswarm.com}{\texttt{hungjenchen@telswarm.com}}}}
+\maketitle
+\begin{abstract}
+For every deletion probability strictly between zero and one, stationary inputs of finite real word Hankel rank and stationary $\psi$-mixing inputs fall short of binary deletion capacity. The optimal gap is positive at each fixed rank bound and vanishes as the bound grows. A periodic word in the support produces arbitrarily large score differences between equal-length words. Buffered substitutions exploit these differences. A one-sided test keeps the mean cost of locating old output cuts bounded even for rare edits.
+\end{abstract}
+
+\section{Setting and result}
+Retain each raw bit independently with probability $r=1-d\in(0,1)$. The receiver sees only the ordered subsequence $Y_n$. Write $W_n(\cdot\mid x)$ for its law given $x$. For a stationary binary input $P$ on $\{0,1\}^{\Z}$, set $I_n(P)=I(X_1^n;Y_n)$ and $R(P)=\inf_n I_n(P)/n$. Revealing both traces at a raw split gives subadditivity, so the infimum is the limiting rate. Operational capacity is $C(d)=\lim_n n^{-1}\max_\pi I(\pi;W_n)>0$ \cite{Dobrushin,MitzenmacherDrinea}. All logarithms are base two.
+
+Markov inputs of increasing order and regular hidden Markov inputs approach capacity \cite{Dobrushin,LiTan,Tal}. Can a fixed source attain it? For small $d$, Kanoria and Montanari quantify the first-order Markov loss and discuss bounded-state empirical laws \cite[Th.~VI.1 and Remark~I.2]{KanoriaMontanari}. We study attainment for all $d\in(0,1)$, complementing run-based lower bounds \cite{DM,VTR} and capacity estimates \cite{FD,CheraghchiRibeiro,Pap}.
+
+The word Hankel matrix $\Hk(P)_{u,v}=P(uv)$ is indexed by all finite binary words, including the empty word. Rank is over $\mathbb R$. Finite-state hidden Markov sources have finite rank \cite{CP,Vid}. We allow signed representations and nonnegative ones with zeros in the terminal column. For past and future events consider
+\begin{equation}\label{cmp}
+ cP(A)P(B)\le P(A\cap B)\le CP(A)P(B)
+\end{equation}
+whenever at least $g_0$ raw sites intervene, for fixed $g_0<\infty$ and $0<c\le1\le C<\infty$. For $\psi$-mixing sources the supremum of the relative deviation from independence tends to zero, giving \eqref{cmp}. Conversely, under strict stationarity \eqref{cmp} implies $\psi$-mixing \cite[Th.~4.1(2)]{Bradley}. We use only this fixed threshold.
+\begin{theorem}\label{main}
+At each $0<d<1$, $R(P)<C(d)$ for every stationary finite-rank $P$ and every stationary $\psi$-mixing $P$. For every integer $s\ge1$, $\max_{\operatorname{rank}\Hk(P)\le s}R(P)<C(d)$ over stationary inputs.
+\end{theorem}
+We first prove strictness for ergodic $P$ under \eqref{cmp} or its cyclic variant, in which \eqref{cmp} holds separately in each phase on the aligned block grid. Section~\ref{finite} reduces finite real rank to this case. Since $C(d)>0$, assume $R(P)>0$, so both letters occur. We bound the mean cost per edit before selecting the words.
+
+\section{Geometry before and after deletion}\label{geom}
+Write $P_s$ for the law at phase $s$ of a cycle of length $h$ ($h=1$ without phases). Each shift advances the phase by one. Each $P_s$ is stationary and ergodic under the $h$-step shift, and $P=h^{-1}\sum_sP_s$. Take common bounds $c=\min c_i$, $C=\max C_i$. For thresholds $q_i$ in whole $h$-bit blocks ($q_1=g_0$ if $h=1$), set $G=h\max_i q_i$. A gap of $g=G+2h$ raw sites suffices within each phase. Completing both facing ends uses at most $2(h-1)$ sites, and we sum over completions. Fix a buffer $L\ge g$ divisible by $h$. For a supported core $w$ starting in phase $s$ and exteriors $e$ beyond both buffers, almost surely
+\begin{equation}\label{buffer}
+ c^2/C\le P_s(w\mid e)/P_s(w)\le C^2/c .
+\end{equation}
+Apply \eqref{cmp} twice to $P_s(A,w,B)$ and once to $P_s(A,B)$ for exterior atoms $A,B$, then pass to limits by martingale convergence. A single upper bound in \eqref{cmp} gives $P_s(A\mid w)\le C P_s(A)$ for either exterior. To remove the phase after conditioning, average uniform bounds with posterior weights $\Pr(s\mid w)$. We use $P_s(E)\le hP(E)$ only for unconditioned marginals.
+
+Under $P$, sample to the right of a fixed raw boundary with independent waiting times of law $rd^{j-1}$, $j\ge1$. An independent shift to the first survivor preserves the raw law, so the forward cylinders have a stationary two-sided extension $Q$ on retained bits. Here $Q(y)$ is a cylinder probability at length $|y|$. To compare distributions over varying lengths, set $b_n(k)=\Pr\{\Bin(n,r)=k\}$ and $Q_n(y)=b_n(|y|)Q(y)$. A window trace $y$ starts the infinite trace, hence $P_{Y_n}(y)\le Q(y)$ and $P_{s,Y_n}(y)\le hQ(y)$. For some $K$,
+\begin{equation}\label{qb}
+ K^{-1}Q(u)Q(v)\le Q(uv)\le KQ(u)Q(v).
+\end{equation}
+Resolve the last survivor of a prefix. Force the next $g'$ raw bits to be deleted and apply the lower bound in \eqref{cmp} to the deferred future. Average the inequalities for $g'=g,\ldots,g+h-1$. Every starting phase occurs, and $d^{g'}\ge d^{g+h-1}$. This proves the lower bound in \eqref{qb}, hence positivity of every $Q$-cylinder.
+
+Fix a phase and condition on any supported raw probe $x$. In the right exterior trace consider a word $v$ of length $k$ at fixed retained offset $a\ge0$. For each possible survivor count $j$ in the first $g$ sites, omit the first $\min(k,(j-a)_+)$ letters of $v$ and drop all constraints on these sites, including the count. The remaining suffix starts at offset $(a-j)_+$ in the deferred trace. By \eqref{cmp} its conditional probability is at most $C$ times its phase marginal, hence at most $Ch$ times its $Q$-probability by retained stationarity. Restore the omitted prefix at bounded cost by the lower half of \eqref{qb} and $\min_{|w|\le g}Q(w)>0$. Summing over $j\le g$ gives the bound $K_1Q(v)$. Offset zero after a prefix gives the upper half of \eqref{qb}.
+
+On the left, reverse time. The independent geometric gaps have the same joint law in reverse order, so the outward word $z$ has bound $K_1 Q^{\leftarrow}(z)$, where $Q^{\leftarrow}(z)=Q(z^R)$ and $R$ denotes reversal. Test $v=z^R$ in forward order using $W_{|x|}(v\mid x)/Q(v)$. In either finite exterior with $N$ survivors, $\Pr_s\{N\ge a+k,V_{a,k}=v\mid x\}\le K_1 Q(v)$ for the forward fragment $V_{a,k}$ by inclusion in the infinite event. Conditioning further on existence could bias the fragment law.
+
+\begin{figure}[tb]
+\centering
+\begin{tabular}{@{}c|ccc|c@{}}
+Left exterior & buffer & core & buffer & right exterior\\
+$\longleftarrow$ probe & $L$ & $u\to v'$ & $L$ & probe $\longrightarrow$
+\end{tabular}
+\caption{The outer lines mark raw cuts. Probes face away from the core so that each test remains separated from the rare edit event.}
+\label{fig:cell}
+\end{figure}
+
+\section{Estimating an old cut without a boundary tag}\label{loc}
+Let $N_t$ count survivors through raw site $t$ in a length-$n$ word. We estimate $N_t$ from $(X,Y_n)$ solely to bound row entropy. We need a mean bound even conditional on a rare core.
+\begin{lemma}\label{cut}
+Assume \eqref{cmp} or its cyclic version and $R(P)>0$. For any supported core $w$ in the window at least $L$ sites to the left or right of cut $t$,
+\[
+ \E_{X\mid w} H(N_t\mid X=x,Y_n)\le D_0 .
+\]
+The same $D_0$ works for all $n,t,w$, in each admissible phase, in their mixture and without core conditioning.
+\end{lemma}
+\begin{IEEEproof}
+\emph{A reliable test.} For a raw block $x$ of length $A$ divisible by $h$ and true trace $z$, let $\ell(x,z)=\log[W_A(z\mid x)/Q(z)]$. Its phase mean is $\mu=I_A(P_s)-H(b_A)+D(P_{s,Y_A}\|Q_A)$. Every phase has rate $R(P)$. Indeed, appending $j$ raw bits at either end raises information by at most $j$ by revealing both traces, and lowers it by at most $\log(j+1)$ since the added trace length recovers the old trace. Compare overlapping windows shifted by $<h$ and note that phase mixing adds at most $\log h$ to the average information. Thus fix $A$ large enough that $\mu>\log K+4\eta$ in every phase for some $\eta>0$. On true pairs $\ell$ is bounded.
+
+We bound the lower tail of the score sum over $s'$ consecutive blocks. Every positive power of the phase block shift is ergodic. Indeed, shift cylinder approximations of an invariant event and its complement in opposite directions by multiples of that power. The lower bound in \eqref{cmp} forces one event to be null. Thus the average $F_B$ of the bounded means $\E[\ell\mid X_1^A]$ in $B$ aligned blocks converges in probability to $\mu$.
+
+By boundedness, $\E e^{-\lambda(F_B-\mu)}\to1$ for each fixed $\lambda>0$. Keep $l$ chunks of $B$ blocks, separated by a fixed number of skipped blocks spanning at least $g$ sites. Their joint law is dominated by $C^l$ times the product. Choose $\lambda\eta/2>\ln C+1$, then $B$ so $\E e^{-\lambda(F_B-\mu)}< e^{1/2}$ and skipping gaps and a final remainder costs at most $\eta/2$ in the full average for large $s'$. Chernoff bounds the probability of a retained average below $\mu-\eta/2$ by $e^{-l/2}$, with $l$ linear in $s'$. Given the raw probe, block masks are independent. Hoeffding's inequality \cite{Hoeffding} bounds the chance of losing a further $\eta$ exponentially. Thus the true score sum exceeds $s'(\log K+2\eta)$ except with probability $O(e^{-c_1s'})$.
+
+The full probe row likelihood dominates the product for the realized split. Hence by \eqref{qb} the test $W_{As'}(z\mid x)/Q(z)\ge 2^{\eta s'}$ accepts the true trace except with probability $O(e^{-c_2s'})$. Count an empty true trace as failure at additional cost $d^{As'}$. Given the raw probe and phase, the probability that an exterior fragment at fixed offset and length exists and passes is at most $K_1 2^{-\eta s'}\sum_{|v|=k}W_{As'}(v\mid x)\le K_1 2^{-\eta s'}$.
+
+\emph{Search from the left.} Start at $\widehat N=\operatorname{round}(rt)$ with radius $J=\lfloor rt/100\rfloor$. The initial error exceeds $J$ with probability $O(e^{-c_3 t})$ by binomial concentration. Stop below a fixed large radius. Otherwise take $s'=\lfloor J/(8A)\rfloor$ probe blocks ending $g'=\lceil10J/r\rceil$ raw sites before $t$. They fit since $J\le rt/100$. All phases share the test. The gap survivor count $D$ satisfies $|D-rg'|\le J/8$ except with probability $O(e^{-c_4J})$. Test all substrings of $Y_n$ of lengths $1,\ldots,As'$ ending within $2J$ of $\widehat N-rg'$. If any pass, take the first in a fixed order and update to its end plus $\operatorname{round}(rg')$, clipped to $[0,t]$. Otherwise stay put. Halve $J$, rounding down, and repeat.
+
+If the incoming error is $\le J$ and the gap count is good, the true end $b=N_t-D$ lies within $9J/8$ of the search center. Each searched end $e$ lies within $25J/8$ of $b$, hence before $N_t$. Suppose the true trace $(a,b]$ is nonempty. Every disjoint candidate $(e-k,e]$ then has left offset $a-e\ge0$ or right offset $e-k-b\ge0$, each at most $4J$ when applicable. List both finite exteriors within $[1,t]$, all offsets $0$ to $4J$ and all lengths in advance. A union bound on existence and acceptance gives $O(J^2 2^{-\eta s'})$ without conditioning on earlier success. If the true trace passes and no disjoint candidate passes, the selected end differs from $b$ by at most $As'\le J/8$. The new error is at most $J/4+1\le\lfloor J/2\rfloor$.
+
+Each update moves by at most $2J+1$. From a first failure at radius $J$, the incoming error and all subsequent moves total $O(J)$ by dyadic summation. An initial miss costs at most $t$. Summing first-failure bounds gives $\Pr\{|\widehat N-N_t|>u\}\le D_1e^{-c_5u}$. The events bounding a first failure (initial miss, bad gap count, genuine failure or a listed false pass) involve only $X_1^t$ and its masks. Later updates may read other letters but obey the same motion bound. Given an opposite buffered core $w$, \eqref{cmp} increases the union bound by at most $C$ in each phase. Average with $\Pr(s\mid w)$.
+
+For a core on the left, run the search from the right, reversing the raw probe, candidate and reference law together. If $\widehat B$ estimates the right count, clip $|Y_n|-\widehat B$ to $[0,t]$ without increasing error. Since $w$ is determined by $X$, the lemma's mean is $H(N_t\mid X,Y_n,w)\le H(N_t-\widehat N\mid w)$. Comparison with $2^{-|j|}/3$ bounds the latter by $\log 3$ plus the mean absolute error.
+\end{IEEEproof}
+
+\section{A periodic word forces unbounded score spread}
+For a fixed input $x$ with trace $Y_x\sim W_n(\cdot\mid x)$ put
+$S_n(x)=\E[-\log Q(Y_x)]-H(Y_x)$. This score omits the length weight. Since $Q_n$ has full support, every input $\pi$ satisfies the information-radius identity \cite{Radius}
+\begin{equation}\label{rad}
+ I(\pi;W_n)=\E_\pi S_n+H(b_n)-D(\pi W_n\|Q_n).
+\end{equation}
+Under $P$, mean cross entropy and mean row entropy both have bounded additive defect at any raw split. For cross entropy use \eqref{qb}. The split traces are conditionally independent given $X$. Their joint conditional entropy exceeds that of their concatenation by $H(N_t\mid X,Y_n)$, bounded by Lemma~\ref{cut}. A sequence $F_n$ with defect at most $D$ is linear up to $D$ by subadditivity of $F_n+D$ and superadditivity of $F_n-D$. Since $P_{Y_n}(y)\le Q(y)$, the divergence in \eqref{rad} lies between $0$ and $H(b_n)=O(\log n)$. Thus $\E_P S_n=nR(P)+O(1)$. The same holds in each phase. Shifting a window by $<h$ changes the expectation by $O(1)$. For cross entropy use \eqref{qb}, and for row entropy use the bounded lengths of the edge traces and their cut positions.
+
+Fix a phase. On its block alphabet, the lower bound in \eqref{cmp} gives specification \cite[Sec.~2]{Pavlov}. Following the synchronizing-word argument in \cite{Bertrand}, we fix a sufficiently large positive gap. Among supported nonempty words $u_0,v_0$ minimize the number of connectors across this gap. It is positive. Extending $u_0$ to the left and $v_0$ to the right within the language gives a nonempty subset of the original connector set. Minimality forces equality. For any such connector $b$, $w=u_0bv_0$ therefore synchronizes the language. Whenever $L'w$ and $wR'$ occur, so does $L'wR'$. Choose $z$ with $wzw$ supported and iterate to obtain $(wz)^jw$ for every $j$.
+
+Write $v=wz$ in raw bits, $l=|v|$ and $m=jl$. Let $Q_*$ be the retained law of the uniform periodic orbit of $v$. Each geometric wait advances by residue $a\in\{1,\ldots,l\}$ with probability $\sum_{b\ge0}rd^{a+bl-1}=rd^{a-1}/(1-d^l)$. Thus independent residue steps from a uniform phase give exactly $Q_*$. After any supported history each next phase has probability bounded below, giving \eqref{qb} on its support. By concatenating periods, the row cross entropies for $v^j$ against $Q$ and $Q_*$ are each linear in $m$ up to $O(1)$.
+
+For $0^m$ all row entropy comes from the visible output length, contributing $\frac12\log m+O(1)$ bits. After concatenation the receiver sees the total length, while internal boundaries can remain uncertain. For any period the same half-logarithmic term enters the row entropy. The key estimate, for $k=|y|$, is
+\begin{equation}\label{atom}
+ W_m(y\mid v^j)\le D_v Q_*(y)/\sqrt{k+1}.
+\end{equation}
+Write each wait as its residue plus $l$ times an independent geometric quotient on $\{0,1,\ldots\}$ with ratio $d^l$. The first $k$ residues determine the first $k$ letters from a fixed phase. Given them and the next wait $U$, stopping at exactly $k$ restricts the sum of the $k$ waits to $(m-U,m]$, hence the quotient sum to at most $1+U/l$ integer values. This sum has maximum atom $O((k+1)^{-1/2})$ by Fourier inversion. The geometric characteristic function has modulus at most $e^{-c_v\theta^2}$ for $|\theta|\le\pi$ and some $c_v>0$. Integrating its $k$th power gives the bound. Average over $U$ and dominate the fixed phase by $l$ times the uniform mixture to obtain \eqref{atom}.
+
+Let $N\sim b_m$. Then $H(b_m)=\frac12\log m+O(1)$ by variance and maximum atom, while $\E\log(N+1)=\log m+O(1)$ by the binomial tail. By \eqref{atom}, $D(W_m\|b_m Q_*)$ on this row lies between zero and $\log D_v+H(b_m)-\frac12\E\log(N+1)=O(1)$. It equals $\E[-\log Q_*(Y_{v^j})]+H(b_m)-H(Y_{v^j})$. Subtracting the two linear cross entropies now gives
+\[
+ S_m(v^j)=m a_v-\tfrac12\log m+O(1)
+\]
+for a constant $a_v$. The distance from the phase mean grows linearly if $a_v\ne R(P)$ and logarithmically otherwise. The mean lies between the supported extrema. Hence for every $D>0$ some $m$ admits supported words $u,v'$ of that length in the same phase with $S_m(v')-S_m(u)>D$.
+
+\section{Paying for substitutions on the unmarked channel}\label{edit}
+Fix $s,L$ and $0<\epsilon<1$ before choosing distinct supported cores $u,v'$ of equal length $m$ divisible by $h$. Tile $n=kw$ raw sites from phase $s$ with $k$ cells of width $w=m+2L$ (Fig.~\ref{fig:cell}). Every core starts at phase $s$. Set $p=P_s(u)$, $q=P_s(v')$, $\theta=\epsilon\min(1,q/p)$. Visit each cell once. On $u$, toss a fresh probability-$\theta$ coin. On success replace $u$ by $v'$ and draw both buffers jointly from $P_{s,n}$ given the \emph{current} exterior and $v'$. Otherwise do nothing. By \eqref{buffer} the draw is feasible. After $j$ steps the law dominates $(1-\theta)^jP_{s,n}$ and has the same support. Unvisited cores are unchanged. Given the old word, a cell's edit probability is $\theta$ times its original $u$-indicator, averaging to $\theta p$.
+
+We bound the increase in raw divergence from $P_{s,n}$ per step. Given the exterior let $a$ be the current mass of $\{u,v'\}$, $x$ its relative $u$-mass, $z$ the reference relative $u$-mass, and $x_*=p/(p+q)$. On supported exteriors $a>0$, $0<x,z<1$ by \eqref{buffer} and support equality. Exterior and union masses stay fixed. Transferred mass receives reference buffers, so convexity bounds the new weighted buffer divergence by the old one. The remaining Bernoulli divergence change is
+\[
+ \E\!\left[a\!\int_{1-\theta}^1 x\{\logit z-\logit(tx)\}\,dt\right],
+\]
+where $\logit z=\log(z/(1-z))$ and $0\log0=0$ by continuity. By \eqref{buffer}, $|\logit z-\logit x_*|\le D_3=\log(C^3/c^3)$. Since $\E a=p+q$, $\E[ax]=p$ and $x\logit(tx)$ is convex for $0<t<1$, Jensen with weight $a/(p+q)$ bounds the increase by $p\int_{1-\theta}^1(D_3+\logit x_*-\logit(tx_*))\,dt$. The logit difference is $\log[(1+(1-t)p/q)/t]$. As $\theta\le\epsilon$ and $\theta p\le\epsilon q$, we may take $D_2=D_3+\log((1+\epsilon)/(1-\epsilon))$. Thus the final law $\pi'$ costs at most $kD_2\theta p$.
+
+For fixed old and new words and edit set, use fresh masks for each ordinary channel row. Cut at edited cell boundaries, merging duplicates. By \eqref{qb} cross entropy is additive up to a constant per cut. For fixed $x$, the old trace pieces correspond bijectively to their concatenation $Y$ and cumulative cuts $\mathbf C$. Their summed entropies exceed $H(Y\mid x)$ by $H(\mathbf C\mid Y,x)$, at most the sum of the old cut entropies. The new concatenation has entropy at most the new sum. Unchanged pieces cancel. Bounded buffers cost a constant by the edge estimate above. Weighted by the original core indicator and its fresh coin, each old cut entropy has expectation at most $D_0\theta p$ by Lemma~\ref{cut}, using the side opposite the core. Averaging gives
+\[
+ \E_{\pi'}S_n-\E_{P_{s,n}}S_n
+ \ge k\theta p\,[S_m(v')-S_m(u)-D_4].
+\]
+Data processing and $P_{s,Y_n}(y)\le hQ(y)$ give $D(\pi'W_n\|Q_n)\le kD_2\theta p+\log h+H(b_n)$ since every row has length law $b_n$. In \eqref{rad} the binomial term cancels, leaving $I(\pi';W_n)\ge nR(P)-O(1)+k\theta p[S_m(v')-S_m(u)-D_4-D_2]$. Costs are uniform in phase, cores and $k$. Fix a pair making the bracket positive. For arbitrary $n$, take the first $n$ sites of $k=\lceil n/w\rceil$ edited cells. Revealing the split traces bounds the loss by $kw-n<w$ bits. The linear gain exceeds $H(b_n)\le\log_2(n+1)$ for all large $n$. Concatenate independent prefix blocks with uniform initial offset. Hiding lengths costs at most $H(b_n)$ per block, leaving a strict stationary improvement. This proves strictness under the phase hypotheses and in particular for stationary $\psi$-mixing inputs.
+
+\section{Why finite signed rank suffices}\label{finite}
+Invariant restrictions and cyclic structure are classical \cite{BK}. Rank additivity over ergodic components and lower semicontinuity \cite{LSA} imply the component bound and closure below. We work in word coordinates to control rare cylinders.
+
+For rank $s$ write $P(w)=\alpha M_w\beta$ by acting on the Hankel row span via letter appending. Word rows and columns span in this minimal representation. For $M=\sum_aM_a$, stationarity and consistency give $\alpha M=\alpha$, $M\beta=\beta$. For supported words the normalized rows $\alpha M_u/P(u)$ and columns $M_v\beta/P(v)$ are uniformly bounded. Their values against fixed spanning word tests are probabilities in $[0,1]$ (for columns use stationarity). Thus $P(uv)\le D_6 P(u)P(v)$, also for zero masses. Testing $M^j$ between spanning word rows and columns gives cylinder probabilities, so $M$ is power bounded.
+
+Modulo null sets, an event invariant under a fixed positive power of the shift is measurable in both remote past and remote future. Translate local approximations by multiples of that power. For $s+1$ disjoint positive invariant events, such approximations on both sides would give matrices of intersection probabilities of rank $\le s$ (sum the corresponding Hankel entries over each event on each side). Their limit would be a diagonal matrix of order $s+1$ with positive diagonal, contradicting closure of the rank bound. Thus at most $s$ invariant atoms cover the space almost surely, since any nonatomic remainder of positive mass could be split further.
+
+Conditioning on an atom preserves finite rank. Future laws given the whole past are martingale limits in the finite row space (convergence on spanning tests suffices). Averaging them given the past-measurable atom and a finite past word gives each normalized row on that atom. For the shift itself the atoms are ergodic components. With component index $J$, $I(X;Y)=I(X;Y\mid J)+I(J;Y)$ and $I(J;Y)\le\log s$, so it suffices to exclude each component.
+
+For ergodic $P$, shift eigenfrequencies coincide with the unit-modulus eigenvalues of $M$ up to conjugation \cite[Th.~5.2]{Robertson}. By power boundedness, the Ces\`aro Fourier coefficient of $\alpha M_uM^jM_v\beta$ at frequency $\lambda$ is $\alpha M_u\Pi_\lambda M_v\beta$, with spectral projector $\Pi_\lambda$ (zero off the spectrum). The mean ergodic theorem gives the same coefficient as a shift-eigenprojector correlation. Word rows and columns separate matrices, and cylinder functions span a dense subspace of $L^2$. Shifting them to opposite sides introduces only fixed frequency factors. By ergodicity eigenfunctions have constant modulus, so products and conjugation make the frequencies a finite group, the $h$th roots of unity. A generating eigenfunction supplies $h$ equally weighted cyclic phases. Each is ergodic under the $h$-step shift by translating any invariant event around the cycle. In the $h$-block alphabet each phase again has finite rank by taking a Hankel submatrix and conditioning as above.
+
+The block shift on a phase has no nontrivial eigenfrequency. Extend a phase eigenfunction by zero. Its $h$ shifts span a space on which the $h$th power acts by that frequency, whereas every original eigenfrequency has $h$th power one. In the phase's \emph{own} minimal representation the only peripheral eigenvalue of its total matrix $T$ is therefore $1$. Its projector is $\beta\alpha$ by the ergodic theorem on spanning word tests. Thus $\|T^j-\beta\alpha\|\le D_5\rho^j$ for some $\rho<1$. Multiplying by the \emph{normalized} phase rows and columns gives relative error $O(\rho^j)$ in $P_s(u,[j\ {\rm blocks}],v)/(P_s(u)P_s(v))$, uniformly even for rare words. Sum over atoms for finite windows. Approximating each half-line event in probability by such events preserves both intersection and marginal probabilities in the limit. This proves \eqref{cmp} in each phase and completes pointwise nonattainment.
+
+\emph{Uniformity.} Vanishing of all $(s+1)$-minors defines a closed subset of the compact space of stationary laws. As the infimum of continuous block rates, $R$ is upper semicontinuous. Its maximum on this class is attained, hence strictly below capacity. Infinite rank still allows finite-parameter nonlinear descriptions. The argument requires more than an absolute mixing bound.
+
+\section{Consequences and limits}
+\emph{Nonstationary starting laws of bounded rank.}
+Fix an integer $s\ge1$ and $0<d<1$. Let $\kappa_{s,d}>0$ be capacity minus the stationary maximum at rank at most $s$. For each $n$ take any law $F^{(n)}$ on \emph{entire one-sided sequences} with word rank at most this same $s$. It may vary with $n$ and need not be stationary. With $I_n$ evaluated on its first $n$ bits,
+\[
+ \limsup_n n^{-1}I_n(F^{(n)})\le C(d)-\kappa_{s,d}.
+\]
+For the shift $U$ on laws let $\bar F_n=n^{-1}\sum_{i=0}^{n-1}U^iF^{(n)}$. Shifting $F^{(n)}$ by $i$ changes only its initial row to $\alpha M^i$. Averaging these rows preserves the rank bound. Also $\|U\bar F_n-\bar F_n\|_{\rm TV}\le 2/n$. On a subsequence realizing the limsup, take a weak limit $F$ of $\bar F_n$. It is stationary and rank $\le s$ by the minor criterion and extends stationarily to two sides with the same word probabilities. For each offset modulo $m\le n$, split the input into whole $m$-blocks and two edges of total length at most $2m$. Revealing separate traces bounds $I_n$ above by the sum of block informations, even for dependent blocks. Average over offsets and add the nonnegative terms for the $m-1$ missing starts. Concavity of $I_m$ gives
+\[
+ \frac{I_n(F^{(n)})}{n}
+ \le \frac{2m}{n}+\frac{1}{mn}\sum_{i=0}^{n-1} I_m(U^iF^{(n)})
+ \le \frac{2m}{n}+\frac{I_m(\bar F_n)}{m}.
+\]
+Fix $m$, take the limit, then the infimum over $m$. The common rank bound applies to each full law. A truncated Hankel matrix alone does not supply such an extension.
+
+\emph{Rank on the retained axis.}
+For Markov chains the geometric sampling transform is invertible \cite{Perets}. We show that stationary thinning preserves word rank in general. On the Banach space of finite complex measures on one-sided futures define right operators $(\mu A_a)(E)=\mu\{x:x_0=a,\;Sx\in E\}$, with shift $S$ and $A=\sum A_a$ of norm at most one. Set
+\[
+ G=r(I-dA)^{-1},\qquad B_a=A_aG,\qquad B=\sum_a B_a.
+\]
+Each $B_a$ reads $a$ and skips geometrically many sites. The initial stationary measure satisfies $\mu G=\mu$ and a trailing $G$ preserves total mass, giving the retained law. The norm-closed unital algebra of the $A_a$ contains the $B_a$. Conversely, for $T=(1+d)B-dI$ we have
+\[
+ T=(A-dI)(I-dA)^{-1},\qquad G=(I+dT)/(1+d).
+\]
+The map $(z-d)/(1-dz)$ preserves the closed unit disk, so spectral mapping gives $\rho(T)\le1$. Thus $\sum_{j\ge0}(-dT)^j$ converges in norm to $(I+dT)^{-1}$ even if $\|T\|>1$. Hence $A_a=B_aG^{-1}$ belongs to the $B$-algebra. The two algebras coincide. From the same stationary future measure both have the same closed reachable span and the same closed subspace invisible to every word test (total mass after every operator word). In the quotient of the closed reachable span by this null subspace, reachable word rows span a dense subspace of dimension equal to the respective Hankel rank, since a row vanishes precisely when all word tests vanish. A finite-dimensional dense subspace fills the quotient. Complexification preserves real rank. Thus both ranks are infinite or both are finite and equal. In particular every stationary maximizer has infinite retained rank.
+
+\emph{Attainment versus approximation.} Concatenate independent optimal $m$-blocks and randomize the raw phase uniformly \cite{KanoriaMontanari}. For fixed phase in a long window, complete blocks give their summed information with separate traces. Hiding internal lengths costs at most $H(b_m)$ bits per block \cite[Sec.~VIII]{FD}, plus $O(m+\log(m+1))$ for the edges. Mixing phases can only increase the conditional mean. Thus stationary rates approach $C(d)$ as $m$ grows. Compactness and upper semicontinuity give a stationary maximizer. 
+
+The block source is hidden Markov. Recording the current word and position gives at most $m2^m$ states and hence rank at most $m2^m$. Optimal $m$-block information is at least $mC(d)$ by subadditivity. Thus the optimal rank gaps satisfy
+\[
+  0<\kappa_{m2^m,d}\le H(\Bin(m,r))/m \longrightarrow 0 .
+\]
+Monotonicity gives $\kappa_{s,d}\downarrow0$ as $s\to\infty$.
+
+\section*{Contributions and AI disclosure}
+The AI systems \mbox{gpt-6.3-astra-max} and \mbox{gpt-6.2-astra-max} carried out the research and wrote the manuscript under the direction of HONGREN CHEN. Chen's role in directing the work was limited to identifying problems, suggesting broad, tentative directions and writing prompts. Chen also carefully reviewed the manuscript and verified its arguments and results.
+\begin{thebibliography}{99}
+\bibitem{Dobrushin} R.~L. Dobrushin, ``\href{https://www.mathnet.ru/eng/ppi1919}{Shannon's theorems for channels with synchronization errors},'' \emph{Probl. Inf. Transm.}, vol.~3, no.~4, pp.~11--26, 1967.
+\bibitem{MitzenmacherDrinea} M.~Mitzenmacher and E.~Drinea, ``\href{https://doi.org/10.1109/TIT.2006.881844}{A simple lower bound for the capacity of the deletion channel},'' \emph{IEEE Trans. Inf. Theory}, vol.~52, no.~10, pp.~4657--4660, 2006.
+\bibitem{LiTan} Y.~Li and V.~Y.~F. Tan, ``\href{https://doi.org/10.1109/TIT.2020.3043117}{On the capacity of channels with deletions and states},'' \emph{IEEE Trans. Inf. Theory}, vol.~67, no.~5, pp.~2663--2679, 2021.
+\bibitem{Tal} I.~Tal, H.~D. Pfister, A.~Fazeli, and A.~Vardy, ``\href{https://doi.org/10.1109/TIT.2021.3136440}{Polar codes for the deletion channel: Weak and strong polarization},'' \emph{IEEE Trans. Inf. Theory}, vol.~68, no.~4, pp.~2239--2265, 2022.
+\bibitem{KanoriaMontanari} Y.~Kanoria and A.~Montanari, ``\href{https://doi.org/10.1109/TIT.2013.2262020}{Optimal coding for the binary deletion channel with small deletion probability},'' \emph{IEEE Trans. Inf. Theory}, vol.~59, no.~10, pp.~6192--6219, 2013.
+\bibitem{DM} E.~Drinea and M.~Mitzenmacher, ``\href{https://doi.org/10.1109/TIT.2007.901221}{Improved lower bounds for the capacity of i.i.d. deletion and duplication channels},'' \emph{IEEE Trans. Inf. Theory}, vol.~53, no.~8, pp.~2693--2714, 2007.
+\bibitem{VTR} R.~Venkataramanan, S.~Tatikonda, and K.~Ramchandran, ``\href{https://doi.org/10.1109/TIT.2013.2278181}{Achievable rates for channels with deletions and insertions},'' \emph{IEEE Trans. Inf. Theory}, vol.~59, no.~11, pp.~6990--7013, 2013.
+\bibitem{FD} D.~Fertonani and T.~M. Duman, ``\href{https://arxiv.org/abs/0810.0785}{Novel bounds on the capacity of the binary deletion channel},'' \emph{IEEE Trans. Inf. Theory}, vol.~56, no.~6, pp.~2753--2765, 2010.
+\bibitem{CheraghchiRibeiro} M.~Cheraghchi and J.~Ribeiro, ``\href{https://doi.org/10.1109/TIT.2020.2997329}{An overview of capacity results for synchronization channels},'' \emph{IEEE Trans. Inf. Theory}, vol.~67, no.~6, pp.~3207--3232, 2021.
+\bibitem{Pap} D.~Papailiopoulos, ``\href{https://arxiv.org/abs/2609.19412v1}{Binary deletion channel capacity to within one hundredth of a bit},'' arXiv:2609.19412v1, 2026.
+\bibitem{CP} J.~W. Carlyle and A.~Paz, ``\href{https://doi.org/10.1016/S0022-0000(71)80005-3}{Realizations by stochastic finite automata},'' \emph{J. Comput. Syst. Sci.}, vol.~5, no.~1, pp.~26--40, 1971.
+\bibitem{Vid} M.~Boyle and K.~Petersen, ``\href{https://doi.org/10.1017/CBO9780511819407.002}{Hidden Markov processes in the context of symbolic dynamics},'' in \emph{Entropy of Hidden Markov Processes and Connections to Dynamical Systems}. Cambridge Univ. Press, 2011, pp.~5--71.
+\bibitem{Bradley} R.~C. Bradley, ``\href{https://doi.org/10.1214/154957805100000104}{Basic properties of strong mixing conditions. A survey and some open questions},'' \emph{Probab. Surv.}, vol.~2, pp.~107--144, 2005.
+\bibitem{Hoeffding} W. Hoeffding, ``\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables},'' \emph{J. Amer. Statist. Assoc.}, vol.~58, no.~301, pp.~13--30, 1963.
+\bibitem{Radius} \href{https://doi.org/10.1017/9781108966351}{Y. Polyanskiy and Y. Wu, \emph{Information Theory: From Coding to Learning}. Cambridge University Press, 2025}.
+\bibitem{Pavlov} R.~Pavlov, ``\href{https://doi.org/10.1016/j.aim.2016.03.013}{On intrinsic ergodicity and weakenings of the specification property},'' \emph{Adv. Math.}, vol.~295, pp.~250--270, 2016.
+\bibitem{Bertrand} A. Bertrand, ``\href{https://doi.org/10.1007/3-540-19368-5_9}{Specification, synchronisation, average length},'' in \emph{Coding Theory and Applications}, LNCS, vol.~311. Springer, 1988, pp.~86--95.
+\bibitem{BK} M.~Binkowska and B.~Kami\'nski, ``\href{https://www.numdam.org/item/ASCFPA_1984__78_2_25_0/}{Classification des automorphismes ergodiques et finitaires},'' \emph{Ann. Sci. Univ. Clermont-Ferrand 2, Probab. Appl.}, vol.~78, no.~2, pp.~25--37, 1984.
+\bibitem{LSA} W.~L\"ohr, A.~Szko\l a, and N.~Ay, ``\href{https://doi.org/10.1142/S1230161212500072}{Process dimension of classical and non-commutative processes},'' \emph{Open Syst. Inf. Dyn.}, vol.~19, no.~1, Art.~no.~1250007, 2012.
+\bibitem{Robertson} J.~B. Robertson, ``\href{https://doi.org/10.1007/BF00535848}{A spectral representation of the states of a measure preserving transformation},'' \emph{Z. Wahrscheinlichkeitstheorie verw. Geb.}, vol.~27, no.~3, pp.~185--194, 1973.
+\bibitem{Perets} B.~Perets, M.~Kozdoba, and S.~Mannor, ``\href{https://proceedings.mlr.press/v202/perets23a.html}{Learning hidden Markov models when the locations of missing observations are unknown},'' in \emph{Proc. ICML}, PMLR, vol.~202, 2023, pp.~27642--27667.
+\end{thebibliography}
+\end{document}

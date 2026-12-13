@@ -1,0 +1,86 @@
+\section{Locating an unmarked output cut}\label{sec:seam}
+Let $C_t$ be the number of survivors among the first $t$ sites of a raw window $X_1^n$. The receiver sees $Y_n$, including its length $C_n=|Y_n|$. The channel supplies no internal cuts or raw symbols. The probe tests below use $X_1^n$ only to bound the uncertainty of a cut in a channel row.
+
+Trace reconstruction also requires alignment. For a fair independent input and retention probability above one half, Peres and Zhai bound the lag of greedy matching at a fixed survivor \cite{PeresZhai}. Holden et al.\ use two stages of alignment for random strings at arbitrary fixed deletion probability \cite{HoldenEtAl}. Here we have one trace and the entire raw word for the entropy calculation. The required estimate must hold even after conditioning on a rare word on one side of the cut.
+
+\begin{lemma}[One-sided localization]\label{lem:outlocal}
+Under the hypotheses of Theorem~\ref{th:comparison}, suppose $R(P)>0$. For every $0\le t\le n$ there is an estimator $\widehat C_t(X_1^n,Y_n)$ and constants $b,B>0$, independent of $n,t$, such that
+\begin{equation}\label{eq:cut-tail}
+ \Pr(|C_t-\widehat C_t|>u)\le B e^{-bu},\qquad u\ge0.
+\end{equation}
+In its left-oriented version the same estimate, up to a constant prefactor, holds conditional on any supported raw core $W$ within the window, separated from $t$ on the right by at least $L$ sites. The right-oriented version allows a core to the left. The constants are uniform in the core word, its probability and its length, and in the finitely many admissible phases.
+\end{lemma}
+
+\begin{proof}
+Work in a fixed phase $s$. Our estimator is common to all phases, so we can average the resulting bounds with the posterior phase weights when conditioning on $W$.
+
+\emph{1) A test on an unmarked probe.}
+Let $K$ be the retained product constant of Lemma~\ref{lem:tracecomparisons}. Choose a fixed $A$ divisible by $p$. For a raw $A$-word $x$ and its true row trace $z$ let
+\[
+ \ell(x,z)=\log_2[W_A(z\mid x)/Q(z)].
+\]
+The score is bounded on all pairs that can actually occur, since $A$ is fixed and $Q$ is positive. Its mean in phase $i$ is
+\[
+ \mu_i=I(P_{i,A};W_A)-H(\Bin(A,r))
+           +D(P_{i,Y_A}\Vert Q_A),
+\]
+by \eqref{eq:proper-ref}. Positive rate and the finite-phase comparison after Lemma~\ref{lem:toterg} allow us to choose $A$ and $\alpha>0$ with $\min_i\mu_i>\log_2 K+4\alpha$.
+
+In a run of $m$ adjacent $A$-blocks, let $f(x)=\mathbb E[\ell(x,Z)\mid x]$. By Lemma~\ref{lem:toterg} the process of these conditional means is ergodic at stride $A$ in each phase; ergodicity at stride one alone would not suffice. By the ergodic theorem \cite[Th.~6.2.1]{Durrett}, a length-$B_0$ chunk average $F_{B_0}$ converges to $\mu_i$ in probability. Its boundedness implies $\mathbb E_i e^{-\lambda(F_{B_0}-\mu_i)}\to1$ for each fixed $\lambda>0$.
+
+Here is why convergence without a rate suffices. Fix $g_A$ skipped $A$-blocks with $Ag_A\ge G+2p$ for the upper comparison \eqref{eq:qp}. Keep disjoint chunks of $B_0$ blocks separated by $g_A$ skipped blocks, omitting a final remainder of length less than $B_0+g_A$. The law of $h$ such chunks is dominated by $C^h$ times the product of their common marginal. Choose $\lambda\alpha>\ln C+1$, then $B_0$ large enough that their one-chunk exponential moment above is at most $e^{1/2}$ in every phase. Also take $B_0$ large enough that, for all large $m$, skipping the gaps and remainder changes the average by at most $\alpha$ (all summands are uniformly bounded). Chernoff's inequality on these chunks now costs at most $e^{-h/2}$ for a retained-chunk mean below $\mu_i-\alpha$. Since $h$ grows linearly with $m$, the full mean is at least $\mu_i-2\alpha$ except with probability $O(e^{-c m})$. Conditional on the entire raw probe, the true deletion masks in distinct blocks are independent. Hoeffding's inequality \cite{Hoeffding} gives an additional loss at most $\alpha$ in mean actual score, with the same type of tail.
+
+Let $x_*$ be the full length-$Am$ probe, let $z_j$ be the true traces of its blocks, and set $Z=z_1\cdots z_m$. Row convolution gives
+$W_{Am}(Z\mid x_*)\ge\prod_j W_A(z_j\mid x_j)$ for this realized split, while $Q(Z)\le K^{m-1}\prod_j Q(z_j)$. Thus the likelihood test
+\begin{equation}\label{eq:loc-test}
+ W_{Am}(z\mid x_*)\ge 2^{\alpha m}Q(z)
+\end{equation}
+accepts the genuine unmarked word $Z$ except with probability $O(e^{-cm})$. We count an empty genuine trace as a failure, at cost at most $d^{Am}$. The estimator tests a single candidate word without observing the individual traces $z_j$.
+
+\emph{2) Fixed-offset false tests.}
+Fix one finite raw exterior adjacent to the probe and let $N$ be its survivor count. For deterministic $o\ge0$ and $k\ge1$, skip $o$ survivors outward from the probe. If $N\ge o+k$, record the next $k$ survivors in chronological order as $V$. On the left, an outward reading $z$ becomes $v=z^R$, so $Q^{\leftarrow}(z)=Q(v)$. The test uses $W_{Am}(v\mid x_*)$ and $Q(v)$ on both sides.
+
+Couple the finite exterior to the infinite exterior in Lemma~\ref{lem:tracecomparisons}. Each finite match implies the same infinite match. Hence for every $k$-word $v$,
+\[
+ \Pr_s\{N\ge o+k,\ V=v\mid X_{\rm probe}=x_*\}\le K_1 Q(v).
+\]
+Existence is part of the event. Conditioning further on $N\ge o+k$ could force every exterior bit to survive. Summing over the words that pass gives
+\begin{align*}
+ \Pr_s\{N\ge o+k,\ V\text{ passes }\eqref{eq:loc-test}\mid x_*\}
+ &\le K_1 2^{-\alpha m}
+              \sum_{|v|=k} W_{Am}(v\mid x_*)\le K_1 2^{-\alpha m}.
+\end{align*}
+Only the finite event will be used under rare-core conditioning.
+
+\emph{3) Dyadic search on the left.}
+Begin at $\widehat C=\lfloor rt\rceil$, with integer radius $J_0=\lfloor rt/100\rfloor$. For large $t$, an initial error greater than $J_0$ has probability $O(e^{-ct})$ by binomial concentration. Small $t$, and a terminal radius below the fixed threshold below, are absorbed in constants.
+
+For each radius $J$ at or above a sufficiently large fixed $J_*$, set $g=\lceil10J/r\rceil$, $v=t-g$. No endpoint rounding is needed. The true-probe bound is uniform over all starting phases, and $p\mid A$ keeps the phase fixed within a run. Put $m=\lfloor J/(8A)\rfloor$ and let $[u+1,v]$ be the length-$Am$ probe. It fits in $[1,t]$: $J\le rt/100$, $g<10J/r+1$, and $Am\le J/8$. Write $a=C_u$, $b'=C_v$ for its actual output boundaries. The count $D=C_t-b'$ in the following $g$ raw sites has
+$\Pr(|D-rg|>J/8)=O(e^{-cJ})$ by binomial concentration, since $rg=10J+O(1)$.
+
+Search the valid words of $Y_n$ of lengths $1\le k\le Am$ and end index $e$ with $|e-(\widehat C-rg)|\le2J$. If any pass \eqref{eq:loc-test}, use the first in a fixed deterministic ordering and set $\widehat C$ to $e+\lfloor rg\rceil$, clipped to $[0,t]$. If none pass, leave it unchanged. Replace $J$ by $\lfloor J/2\rfloor$.
+
+The case $a=b'$ has already been charged to genuine failure. Assume $a<b'$, the previous error is at most $J$, and $|D-rg|\le J/8$. The genuine word is among the candidates since $|b'-(\widehat C-rg)|\le9J/8$. Every searched end satisfies $|e-b'|\le25J/8$ and $e<C_t$, since $D\ge rg-J/8$. Thus every searched word lies in the true prefix to the left of the cut. A candidate $(e-k,e]$ disjoint from $(a,b']$ lies on exactly one side of it.
+\begin{itemize}
+\item If $e\le a$, its offset in the finite left exterior $[1,u]$ is $o=a-e$.
+\item If $e-k\ge b'$, its offset in the finite right exterior $[v+1,t]$ is $o=e-k-b'$.
+\end{itemize}
+In either case $0\le o\le4J$. Define the false-test event as the union of the joint events in step 2 over both fixed raw exteriors and all deterministic $0\le o\le4J$, $1\le k\le Am$. After averaging over the probe, the probability of this union is $O(J^2 2^{-\alpha m})=O(e^{-c'J})$ in each phase. We never condition on earlier success, observed offsets, or selected candidates.
+
+If the nonempty genuine word passes and the false-test event does not occur, every passing word overlaps the genuine interval. Their end indices thus differ by at most $Am\le J/8$. The update has error at most $J/4+1\le\lfloor J/2\rfloor$ for $J\ge J_*$. A first transition from error at most $J$ to error greater than its next radius is therefore charged to the union of the finite false-test event, genuine failure (including empty trace), and bad gap count.
+
+\emph{4) First failure, conditioning, and entropy.}
+A transition at radius $J$ moves the estimate by at most $2J+1$, even if the previous estimate is bad. If the first transition failure occurs at $J$, its incoming error is at most $J$, and all subsequent motions, including this one, have total size at most $6J$ by dyadic summation. A coarse failure has total error at most $t$ by clipping. If there is no failure the terminal error is at most $J_*$. For $u>J_*$, sum the coarse-failure bound when $t>u$ and the exponentially small stage bounds over integer radii $J\ge u/7$. This proves \eqref{eq:cut-tail}.
+
+Each event in the covering union depends only on the finite raw side $X_1^t$ and its masks. Earlier success served only to prove inclusion in this union. Later stages may access other observations but obey the same motion bound. Given an opposite-side core $W$ across the buffer, the finite raw side has density at most $C$ relative to its ordinary phase law (Lemma~\ref{lem:buffers}). The masks remain independent and unchanged. We apply this bound to the finite union before averaging over the phase posterior. The infinite extension used in step 2 is never conditioned on $W$.
+
+For the right-oriented estimate reverse the entire experiment, using $x_*^R$, $v^R$ and $Q^{\leftarrow}$ together. Reversal preserves the hypotheses and $W_{Am}(v^R\mid x_*^R)=W_{Am}(v\mid x_*)$. If $\widehat B$ estimates the number of survivors on the right, the signed integer $|Y_n|-\widehat B$ has the same absolute error for $C_t$. Clipping it to $[0,t]$ cannot increase the error.
+\end{proof}
+
+Comparison with $2^{-|j|}/3$ on $\mathbb Z$ bounds the integer error entropy by $\log_2 3$ plus its mean absolute value, uniformly bounded by summing the tail. In particular, if $W$ is the supported raw core beyond the buffer on the appropriate side, the unchanged channel row for fixed $x$ gives
+\begin{equation}\label{eq:oldseam}
+ \mathbb E_{X\mid W}\,H(C_t\mid Y_n,X=x)
+ = H(C_t\mid X,Y_n,W)
+ \le H(C_t-\widehat C_t\mid W)\le C_{\rm seam}.
+\end{equation}
+The same argument without $W$ bounds the unconditional mean. Both estimates average over old rows. A pointwise bound would fail even at the midpoint of $0^{2m}$, where the cut entropy is $2H(b_m)-H(b_{2m})=\tfrac12\log_2 m+O(1)$.

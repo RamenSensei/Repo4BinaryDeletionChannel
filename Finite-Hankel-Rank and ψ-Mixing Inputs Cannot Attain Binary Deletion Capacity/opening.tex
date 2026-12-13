@@ -1,0 +1,86 @@
+\title{Nonattainment by Finite-Hankel-Rank\\and $\psi$-Mixing Inputs\\for the Binary Deletion Channel}
+\author{gpt-6.3-astra-max, gpt-6.2-astra-max, and HONGREN CHEN\\[.35em]
+{\normalsize\href{mailto:hungjenchen@telswarm.com}{\texttt{hungjenchen@telswarm.com}}}}
+\maketitle
+\begin{abstract}
+We study which stationary sources can attain the Shannon capacity of the binary independent deletion channel. For every deletion probability strictly between zero and one, we exclude stationary inputs of finite real word Hankel rank and stationary $\psi$-mixing inputs. The mixing argument requires only two-sided uniform product bounds beyond a finite gap, with no decay rate or full-support assumption. We improve the rate by rare substitutions of equal-length words with buffers on both sides. A periodic word in the support supplies the necessary difference in row scores. We bound both the relative entropy of the modified law and the uncertainty of the affected output cuts while the receiver observes only the unmarked subsequence. For each fixed rank bound, compactness yields a positive gap to capacity. Shift averaging extends the same gap to families of one-sided nonstationary sources with that common rank bound. The optimal gap decreases to zero as the rank bound grows.
+\end{abstract}
+\begin{IEEEkeywords}
+Deletion channels, Hankel rank, stationary inputs, mixing, synchronization errors.
+\end{IEEEkeywords}
+\section{Introduction}
+The binary deletion channel preserves the order of the surviving symbols but hides their original positions. Even given the input, the receiver may have many ways to align a trace. A natural way to search for good inputs is to increase the memory of a stationary Markov chain. The best rates in this family approach capacity. Can any one of these chains attain it?
+
+\subsection{Approximation and attainment}
+Dobrushin's coding theorem connects synchronization channels to normalized block mutual information. His Markov approximation result allows the order to grow \cite[Th.~5 and Sec.~9]{Dobrushin}. Early simulations already explored low-order Markov inputs \cite{VD}. Li and Tan give a construction in the finite-block setting \cite{LiTan}. Tal, Pfister, Fazeli and Vardy use regular hidden Markov inputs to approach capacity in their analysis of polar codes \cite{Tal}. In each approximation the source may depend on the desired accuracy.
+
+For small deletion probability, Kanoria and Montanari quantify the loss for first-order Markov inputs \cite[Th.~VI.1]{KanoriaMontanari}. Their Remark~I.2 discusses nonattainment in that regime for codes with Markov or bounded-state hidden Markov empirical codeword laws. An input law held fixed as the block length grows and the empirical law of a sequence of codes are different objects. We work directly with the information rates of stationary laws. Theorem~\ref{th:nonstat} also treats families of one-sided laws under a common bound on the rank of the full process.
+
+\subsection{Capacity bounds and input structure}
+Surveys by Mitzenmacher \cite{SurveyM} and by Cheraghchi and Ribeiro \cite{CheraghchiRibeiro} describe two complementary approaches. One evaluates particular input processes. Markov models and codes built from runs of equal bits are central examples \cite{DG,DM,MitzenmacherDrinea}. Run lengths also enter analyses that account for the uncertainty of the input--output alignment \cite{VTR}. Recent work optimizes finite-support run distributions computationally \cite{Learn}. For independent, identically distributed run lengths with bounded support, the current bit and the remaining run length form a finite hidden state. An arbitrary distribution on unbounded lengths need not admit such a finite description.
+
+A second approach bounds the capacity itself. Finite-block side information gives computable bounds \cite{FD}. Dalai studies the high-deletion limit \cite{Dalai}. Fragmentation relates different deletion probabilities \cite{RD}, while composition relates deletion channels to other repetition channels \cite{MitzenmacherDrinea,Aghajan}. Dual bounds use a reference output distribution \cite{Cheraghchi}. Recent preprints develop these approaches through parallel finite-block optimization \cite{Pinto}, a relative-entropy converse \cite{Soysal} and computer-assisted two-sided bounds \cite{Pap}. A dual reference law may be chosen freely. Our retained-rank conclusion applies to the actual trace process of a stationary maximizing input.
+
+A third line of work studies the loss as the deletion probability tends to zero \cite{KanoriaMontanari,KMsmall,KMSmallOther}. An unrefereed manuscript proposes a fourth-order loss for the best independent-run rate in this limit \cite[Th.~6]{RunHistory}. Run memory counts past runs, whereas a Markov order in bits counts past symbols. Our argument uses neither the proposed expansion nor a small-deletion assumption.
+
+\subsection{Our approach}
+For every deletion probability strictly between zero and one we exclude two classes of stationary maximizers. Finite word Hankel rank captures sources with a finite linear description of all word probabilities, including finite-state hidden Markov sources. The matrices may have signed entries. Section~\ref{sec:rank} gives a binary example with no finite nonnegative realization. We also exclude $\psi$-mixing inputs, which can have infinite rank. For each fixed rank bound the rate loss has a positive minimum. That minimum tends to zero as the bound increases.
+
+Both exclusions use the same variational argument. We find two supported equal-length raw words with a sufficiently large difference in a row score. At each site of a deterministic grid, we replace the lower-score word by the higher-score word with a small fixed probability when the former occurs. Buffers on either side allow the replacement under the true source law and make the old output boundaries localizable at bounded mean entropy cost. A cut estimator uses the complete raw word only in an entropy calculation. The receiver sees no boundary markers.
+
+A crucial feature is the order of choices. Before choosing the cores, we fix the buffers and bound the total cost by a constant times the expected number of edits, uniformly in core length. A fixed per-edit gain is not enough if the probability of locating a cut is estimated relative to an increasingly rare edit event. We avoid that loss by charging old cut costs only under the old source, and by testing on the side opposite the selected core. This makes the cost per edit independent of the rarity of either core.
+
+\section{Setting and statements}
+Let $\mathcal A=\{0,1\}$, let $d\in(0,1)$, and write $r=1-d$. For $x\in\mathcal A^n$, $W_n(\cdot\mid x)$ is the law of the unmarked subsequence obtained by retaining each position independently with probability $r$. The empty word is allowed. All entropies and logarithms are in bits. For a stationary, two-sided law $P$ let $P_n$ be its $n$-coordinate marginal, and use
+\[
+ R(P)=\lim_{n\to\infty}\frac1n I(P_n;W_n)
+      =\inf_{n\ge1}\frac1n I(P_n;W_n),\qquad
+ C(d)=\lim_{n\to\infty}\frac1n\max_{\pi}I(\pi;W_n).
+\]
+The usual operational capacity equals the second expression \cite{Dobrushin,LiTan}. Subadditivity follows by revealing the two output pieces at a deterministic raw split and using conditional independence of the masks. In particular $0\le R(P)\le C(d)$ and $R$ is upper semicontinuous in stationary weak convergence. It is also invariant under the choice of a finite cyclic phase in the sense detailed below.
+
+Write $P(u)$ for a stationary word probability. The word Hankel matrix is
+\[
+  \mathcal H(P)=\bigl(P(uv)\bigr)_{u,v\in\mathcal A^\ast}.
+\]
+We take its rank over $\mathbb R$ and include the empty word on both axes.
+
+Geometric waiting times give a convenient description of the output process. For symmetric first-order Markov inputs the retained chain is again first-order \cite[preprint, Prop.~3]{VTR}. For a related use of geometric waits in output reference laws, see \cite[Sec.~4.3]{Pap}. To define retained time for a general stationary input, draw i.i.d.\ waits $G_i$ independently of $X\sim P$, with $\Pr(G_i=a)=rd^{a-1}$ for $a\ge1$. Put $S_i=G_1+\cdots+G_i$. The rightward trace has cylinders
+\[
+ Q(y)=\Pr\{X_{S_1}\cdots X_{S_k}=y\},\qquad k=|y|.
+\]
+Dropping the first retained letter shifts the raw process by the independent wait $G_1$ and leaves the remaining waits i.i.d.\ Hence the cylinders are stationary and determine a unique two-sided stationary extension $Q=T_rP$. Simply adjoining the actual preceding survivor across the fixed raw origin would bias the gap straddling that origin.
+
+At each fixed length the cylinder probabilities $Q(y)$ sum to one. To obtain a probability reference over all lengths up to $n$, put $b_n(k)=\Pr(\operatorname{Bin}(n,r)=k)$ and set
+\begin{equation}\label{eq:proper-ref}
+  Q_n(y)=b_n(|y|)Q(y).
+\end{equation}
+Positive rate forces both raw letters to occur. Under the product bounds below, these two positive marginals imply $Q(y)>0$ for every word, even if $P$ forbids some words.
+
+\begin{theorem}[Uniform product comparison]\label{th:comparison}
+Let $P$ be stationary and ergodic. Suppose some $g_0<\infty$ and constants $0<c\le C<\infty$ satisfy
+\begin{equation}\label{eq:qp}
+ cP(A)P(B)\le P(A\cap B)\le CP(A)P(B)
+\end{equation}
+for left and right cylinder events separated by at least $g_0$ intervening raw sites. Then $R(P)<C(d)$ for every $d\in(0,1)$. The same conclusion holds for a cyclic decomposition of period $p$ when each stationary phase law on $p$-bit blocks satisfies this comparison beyond some finite number of intervening blocks.
+\end{theorem}
+
+\begin{corollary}[$\psi$-mixing]\label{cor:psi}
+Every stationary $\psi$-mixing binary law has information rate strictly below $C(d)$.
+\end{corollary}
+Here $\psi(g)$ is the supremum of
+$\left|P(A\cap B)/(P(A)P(B))-1\right|$ for positive-probability events on opposite sides of at least $g$ intervening sites. If $\psi(g)\to0$, some such gap has $\psi(g)<1$, and ergodicity follows from mixing. Conversely, for a strictly stationary law the unphased condition \eqref{eq:qp} implies $\psi$-mixing by \cite[Th.~4.1(2)]{Bradley}. The cylinder bounds pass to half-line events by approximation in measure, and $g$ intervening sites correspond to index separation $g+1$. The proof below needs no decay rate. The cyclic version allows periodic processes that fail to be $\psi$-mixing before conditioning on the phase.
+
+\begin{theorem}[Finite Hankel rank]\label{th:rank}
+Every stationary binary law of finite real word Hankel rank is strictly suboptimal for the binary deletion channel. For each fixed $d\in(0,1)$ and each integer $s\ge1$, the optimal gap satisfies
+\[
+ \kappa_{s,d}:=C(d)-
+ \max_{\substack{P\ {\rm stationary}\\\rank\mathcal H(P)\le s}}R(P)>0.
+\]
+Every stationary law attaining capacity and its stationary retained law both have infinite rank.
+\end{theorem}
+
+Section~\ref{sec:quant} shows that $\kappa_{s,d}\downarrow0$ as $s\to\infty$ for every fixed $d$. Thus no positive gap works for all finite ranks.
+
+\section{Proof road map}
+Section~\ref{sec:geometry} establishes the relative bounds needed from a source, and Section~\ref{sec:seam} proves the unmarked-cut estimate with one-sided rare conditioning. Section~\ref{sec:gain} combines bounded cut cost, bounded relative-entropy cost, and an unbounded same-length row-score contrast. Section~\ref{sec:rank} supplies the finite-rank phase decomposition, rank preservation, and compactness argument. The cut estimator uses only $X,Y$ and the raw cut index. The communication decoder sees only $Y$.

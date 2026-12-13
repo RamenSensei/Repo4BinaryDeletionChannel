@@ -1,0 +1,107 @@
+\section{Finite Hankel rank: phases, thinning, and a uniform gap}\label{sec:rank}
+The connection between word probabilities and finite linear representations comes from realization theory \cite{CP,Fliess}. In probability these laws are often called \emph{finitary processes} \cite{Heller}. Observable operator models give a related predictive description \cite{Jaeger}. Distinguishing a real realization from a nonnegative one is essential to the hidden Markov realization problem \cite{Vid}. In a finite hidden Markov model, the hidden-state count bounds the word rank from above \cite{Schoen}.
+
+Several structural ingredients are known. Binkowska and Kami\'nski treated invariant restrictions, powers of the shift and the classification of ergodic finitary systems of finite entropy \cite[Sec.~3]{BK}. L\"ohr, Szko{\l}a and Ay proved that process dimension adds over ergodic components and is lower semicontinuous \cite{LSA}. For a finite alphabet this dimension is the rank of the word Hankel matrix, since cylinder probabilities determine each signed future measure. These results already give the component count and closure of each rank bound. We give direct proofs in word coordinates so that the estimates also apply to cylinders of arbitrarily small probability. An isomorphism of dynamical systems by itself does not control such probabilities.
+
+\subsection{Finite rank and decomposition}
+Finite word Hankel rank $s$ gives a minimal real realization $P(w)=\alpha M_w\beta$ with $s\times s$ symbol matrices and $M=\sum_aM_a$. We use the monoid convention $M_{uv}=M_uM_v$. The rows $\alpha M_u$ and columns $M_v\beta$ span their respective spaces; these facts follow immediately by taking the span of the Hankel rows as the state space and letting $M_a$ perform the right-prefix shift on tests. Stationarity gives $\alpha M=\alpha$, $M\beta=\beta$ (check against all test columns or rows), and $\alpha\beta=1$.
+
+Choose fixed prefix rows and suffix columns spanning the two spaces. For $P(u)>0$, every evaluation of $\alpha M_u/P(u)$ in the chosen suffix basis is a conditional probability and in $[0,1]$. The same is true of $M_v\beta/P(v)$ in the prefix basis, using stationarity to sum out earlier letters. Hence their norms are uniformly bounded. Word rows or columns of zero probability vanish by minimality. It follows that
+\begin{equation}\label{eq:finite-upper}
+ P(uv)\le K_s(P)P(u)P(v).
+\end{equation}
+Using this inequality twice gives $P(awb)\le K_s(P)^2P(a)P(w)P(b)$. In the chosen sandwich coordinates, this proves $\|M_w\|\le K'P(w)$ for a fixed constant $K'$. Therefore $M$ is power bounded by summing $M_w$ over all length-$n$ words. The same row/column argument will apply to the minimal realization of any finite-rank phase law obtained below.
+
+Let $T$ denote the shift in the alphabet under consideration (the block
+shift when conditioning a cyclic phase). If $B$ is $T$-invariant modulo
+null sets, then, for every $L$, its indicator is measurable with respect to
+$\sigma(X_i:i\le-L)$ and to $\sigma(X_i:i\ge L)$ modulo null sets. Indeed,
+approximate $1_B$ by local functions and translate the approximants off
+to the desired side, using invariance and stationarity to preserve the
+approximation error. For $P(B)>0$, write $P_B=P(\,\cdot\mid B)$. Fix a
+word $u$ ending at the cut $-1$ and let $[v]^+$ start at $0$. Approximate
+$B$ in measure by finite-cylinder events $B_j$ lying wholly before $u$.
+As a function of $v$, $P(B_j\cap[u]^-\cap[v]^+)$ is a finite sum of
+original Hankel rows: fill all unspecified past positions between $B_j$
+and the cut. For every $v$ it tends to $P(B)P_B(uv)$ by stationarity of
+$P_B$. A finite-dimensional row space is closed under such pointwise
+limits: evaluate first on a fixed set of $s$ test words giving row
+coordinates, then express evaluation at every other word as a fixed
+linear functional thereof. Thus $\operatorname{rank}\mathcal H(P_B)
+\le\operatorname{rank}\mathcal H(P)$. Phase conditioning uses this fact on
+$p$-blocks, not a purported one-step stationarity of an individual phase.
+
+The invariant sigma field has a partition into at most $s$ atoms modulo null sets. Indeed, suppose there were a partition into $s+1$ positive-mass invariant events. Approximate each event in measure from both sides of a fixed cut by local cylinders, as above. The matrix of intersection probabilities between the two lists of approximants has rank at most $s$, since summing rows and columns of a finite Hankel submatrix gives this matrix. Its limit is diagonal with all $s+1$ masses positive, a contradiction.
+
+Starting with the whole space, split any invariant set that is not an atom into two positive-mass invariant sets. The partition bound forces this procedure to stop, leaving no nonatomic remainder of positive mass. Conditioning on each atom gives an ergodic law of rank at most $s$. For the resulting finite mixture with component index $J$,
+\[
+  I(X;Y)=\mathbb E_J I(X;Y\mid J)+I(J;Y),
+\]
+since $J\to X\to Y$. Thus $R$ is the average of its finitely many component rates. It suffices to prove strictness on the ergodic components.
+
+\subsection{From finite signed rank to a finite cyclic family of \texorpdfstring{$\psi$}{psi}-mixing phase laws}
+Robertson identified the unit-circle spectrum in a reduced spectral representation with the point spectrum of the shift \cite[Th.~5.2]{Robertson}. We give the argument in the minimal word representation.
+Suppose now that $P$ is ergodic. Unit-modulus eigenvalues of $M$ coincide, up to complex conjugation convention, with the Koopman eigenfrequencies of the two-sided shift. Here is a proof. For cylinders $u,v$ on disjoint raw windows with an intervening gap $j$, the correlation is $\alpha M_u M^jM_v\beta$; fixed cylinder placements account only for a fixed frequency rotation. For local functions it is a linear combination of such correlations for sufficiently large gaps. The Ces\`aro Fourier coefficient with multiplier $\lambda^{-j}$ is the sandwich entry of the spectral projector at $\lambda$ because $M$ is power bounded. The sandwich bases separate matrices. On the other hand the mean ergodic theorem \cite{EinsiedlerWard} on $L^2(P)$ identifies this same coefficient with the inner product against the Koopman eigenspace projector; local functions are dense. Thus a nonzero projector on one side appears exactly on the other.
+
+Specifically, take $[u]^-$ on $[-|u|,-1]$ and $[v]^+$ on
+$[0,|v|-1]$. Then $P([u]^-\cap T^{-j}[v]^+)=\alpha M_uM^jM_v\beta$
+for $j\ge0$, with no word-dependent gap convention. Arbitrary local test
+functions can be translated separately to these two half-lines; when
+testing the $\lambda$-eigenspace, such a translation changes the Fourier
+coefficient only by a unit scalar. Thus density in the whole two-sided
+$L^2$ is used only for the class of all translates, not asserted for the
+past or future alone.
+
+Ergodicity makes the modulus of each eigenfunction constant and each eigenspace one dimensional. Products and conjugates of normalized eigenfunctions show that their frequencies form a group. By finite rank it is a finite cyclic group of the $p$th roots of unity for some $p\le s$. Scale a generating eigenfunction to have $p$th power one, obtaining $p$ equally likely cyclic phases. Each phase indicator is measurable modulo null sets in both the remote past and the remote future, by shifting finite-window approximations in multiples of $p$. Each phase is ergodic for the $p$-step shift. Indeed, for $E$ invariant under $T^p$ within one phase and of positive mass, $\bigcup_{j=0}^{p-1}T^{-j}E$ is invariant and thus full. Its intersection with that phase is $E$ modulo null sets.
+
+View a phase in the alphabet of $p$-blocks. The unconditioned block law has rank at most $s$ by selecting a Hankel submatrix, so the conditioned phase has finite rank by the preceding invariant conditioning argument. The phase block shift has no nontrivial unit-modulus eigenfrequencies. Indeed extend any of its eigenfunctions by zero off that phase. Its $p$ shifted copies have disjoint phase supports; their span is invariant for the original shift and its $p$th power is the given eigenfrequency times the identity. If the phase-block frequency were not one, this span would contain an original frequency whose $p$th power is not one, a contradiction.
+
+Take a minimal realization of the phase block law, writing $\alpha,\beta$ for its initial row and terminal column. By the same spectral characterization, its total matrix $M_{\rm block}$ has no peripheral eigenvalue except $1$. The spectral projection at $1$ is $\beta\alpha$ because Ces\`aro averages converge to products on all pairs of test words, which separate matrices. There are constants $A<\infty$ and $0<\rho<1$ with
+$\|M_{\rm block}^{j}-\beta\alpha\|\le A\rho^j$ by finite-dimensional Jordan decomposition. The uniformly bounded normalized rows and columns proved above now give
+\[
+ \left|\frac{P_i(u\,[j\text{ unspecified blocks}]\,v)}
+                  {P_i(u)P_i(v)}-1\right|\le K\rho^j
+\]
+for any supported words in phase $i$. Clear the denominator and sum over the atoms of two finite windows to get
+\[
+ |P_i(A\cap B)-P_i(A)P_i(B)|\le K\rho^j P_i(A)P_i(B).
+\]
+Approximate events on the two separated half-lines in measure by finite-window events on their respective sides. Both the intersection probability and the product of the marginals converge, so the inequality passes to the limit. The constants can be chosen uniformly over the finitely many phases. Theorem~\ref{th:comparison} now excludes all ergodic finite-rank inputs, and the finite-mixture argument excludes all stationary finite-rank inputs.
+
+\subsection{Deletion preserves finite Hankel rank in both directions}
+For an observed Markov chain, geometric sampling transforms the transition matrix by a rational function with an explicit inverse \cite{Perets}. The forward formula also describes transitions at successive survivors of a finite-state chain \cite[Sec.~8.7]{Pap}. A stationary binary input need not be Markov. We work on its space of future measures and keep track of the two letter operators separately.
+For clarity the rank assertion about the retained law needs more than a finite-rank forward construction; finite retained rank must imply finite raw rank. We prove both on the same operator space. On the Banach space of finite signed or complex measures on one-sided raw futures, with total variation norm, define the right-action operator
+\[
+ (\mu A_a)(E)=\mu\{x:x_0=a,\;Sx\in E\},
+ \qquad A=\sum_a A_a.
+\]
+The pushforward $A$ is a contraction. Let $G=r(I-dA)^{-1}$ and $B_a=A_aG$, $B=\sum_a B_a$. The resolvent exists by norm convergence because $d<1$. For the stationary future measure $\mu$, $\mu G=\mu$. Thus one can prepend the geometric skip $G$ before the first read, and drop the final $G$ when testing total mass. Products of $B_a$ give the actual retained word probabilities. The unital norm-closed operator algebra generated by the $A_a$ contains every $B_a$. Conversely,
+\[
+  S_0=(1+d)B-dI=(A-dI)(I-dA)^{-1},
+ \qquad rI+dB=(I+dS_0)/(1+d)=G.
+\]
+The rational map $z\mapsto(z-d)/(1-dz)$ sends the closed unit disk to itself; spectral mapping therefore gives $\rho(S_0)\le1$. The inverse $(I+dS_0)^{-1}$ is the norm limit of the series $\sum_{j\ge0}(-d)^jS_0^j$ by the spectral radius formula \cite{Banach}. Thus $A_a=B_aG^{-1}$ lies in the same closed algebra generated by the $B_a$.
+
+The closed reachable spans from the stationary measure using either word family coincide by algebra equality. Their closed null subspaces of unreachable observations also coincide: a measure is null if its pairing with total mass after every word operator is zero, equivalently after every element of the common algebra by continuity. The quotient of the closed reachable span by its null intersection is thus common. For either word family its algebraic word-row span is dense in this quotient; its dimension is the rank of the word Hankel matrix before taking closure, because nullity is defined by all word tests. A finite-dimensional row span is closed, so its dimension equals the dimension of this quotient. Conversely if this quotient is finite dimensional, the dense row span fills it. The two word Hankel ranks are therefore finite simultaneously and equal when finite. Complexification leaves the ranks of real minors unchanged.
+
+\subsection{Compactness and what is not excluded}
+For fixed $s$, the class of stationary laws of rank at most $s$ is compact: the stationary law space is compact in cylinder convergence, and the class is cut out by the vanishing of every $(s+1)$-minor. The function $R(P)$ is upper semicontinuous by its infimum formula. It attains a maximum on this class, and all its elements have just been proved strictly suboptimal, so the maximum has a positive gap to capacity. Rank invariance transfers the exclusion to \emph{attainable} retained processes, not to arbitrary reference laws used only for upper bounds.
+
+A stationary maximizer exists. We recall the random-phase block construction \cite[Lemma~II.2]{KanoriaMontanari} and use the binomial length cost of Fertonani and Duman \cite[preprint, Sec.~VIII]{FD}. More precisely concatenate i.i.d.\ optimal length-$m$ raw blocks, randomize the raw phase, and lose at most $H(\operatorname{Bin}(m,r))$ per seam plus bounded edge and phase terms in a long window. The stationary supremum is consequently $C(d)$, and compactness plus upper semicontinuity attains it. The maximizer set is a face because finite mixtures are affine at the level of $R$; an extreme point can be chosen and is ergodic. This last assertion is not a finite parametric construction. A maximizing input could have infinite Hankel rank yet admit a different finite description; the present results do not rule that out.
+
+\emph{Why signed matrices matter.}
+Finite linear dimension can coexist with the absence of a finite hidden Markov model \cite{Vid,Fanizza}. The example below uses the obstruction from nonregular support in positive realization theory \cite[pp.~7--8]{Fliess}. Here the zero pattern alone rules out every finite nonnegative realization of a stationary binary law.
+Consider a four-letter alphabet with matrices
+\[
+ A_0=\operatorname{diag}(2,1),\quad A_1=\operatorname{diag}(1,2),\quad
+ A_2=\begin{pmatrix}1&-1\\1&-1\end{pmatrix},\quad A_3=A_2^\top .
+\]
+The probabilities $F(w)=\|A_w\|_F^2/(2\cdot9^{|w|})$ use the squared Frobenius norm. They give a stationary law since $F(\varnothing)=1$ and $\sum_a A_aA_a^\top=\sum_a A_a^\top A_a=9I$. With $h=(1,0,0,1)^\top$ and $M_a=(A_a\otimes A_a)/9$, we have $F(w)=h^\top M_w h/2$.
+
+Encode $a=b+2c$ by the eight bits $1110b0c0$ and choose a uniform initial bit position. The resulting stationary binary law has rank at most $8\cdot4\cdot4=128$. Indeed, keep a four-dimensional row for each position and current letter, initialized to $h^\top/16$. On a matching bit advance the row unchanged, except at the last bit, where the row multiplied by $M_a$ goes to each possible next letter at position one. Mismatches contribute zero. Sum the rows paired with $M_a h$ for their current letters to obtain the word probability.
+
+The marker $111$ forces alignment, so each nonempty encoded word has probability $F(w)/8$. Since $A_2A_0^m A_1^n A_2=(2^m-2^n)A_2$, the Hankel submatrix for encoded prefixes $2\,0^m$ and suffixes $1^n\,2$ vanishes exactly on the diagonal. In any nonnegative realization, even with an arbitrary nonnegative terminal column, two prefix rows with the same support vanish on the same suffix columns. This submatrix requires infinitely many distinct supports, impossible in finite dimension.
+
+\emph{Mixing can coexist with infinite rank.}
+Binkowska constructed a one-dependent binary process of infinite rank \cite{Bink}. The following example uses independent countable-valued variables.
+Let the $U_i$ be independent with $\Pr(U_i=j)=2^{-j-1}$ for $j=0,1,\ldots$, and put $X_i=\mathbf 1_{\{U_{i+1}=U_i+1\}}$. Events separated by one intervening site use disjoint hidden variables and hence are independent. Every run $1^n$ has positive probability. After such a run the last hidden value is at least $n$, so the probability of extending the run is at most $2^{-n-2}$. Thus $P(1^{n+1})/P(1^n)\to0$. Finite rank would give a nontrivial constant-coefficient recurrence for these run probabilities. Divide by the term of smallest shift with nonzero coefficient and let $n$ tend to infinity. All later terms vanish, a contradiction.

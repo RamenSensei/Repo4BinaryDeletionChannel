@@ -1,0 +1,52 @@
+\section{Relative source geometry}\label{sec:geometry}
+\input{geometry-figure.tex}
+Write $P_s$ for the law at phase $s$ of a cycle of period $p$ ($p=1$ without phases). One shift advances the phase by one and $P=p^{-1}\sum_s P_s$. Use common bounds $c=\min_i c_i$, $C=\max_i C_i$. For thresholds $q_i$ in complete intervening $p$-bit blocks set $G=p\max_i q_i$ in raw sites. For $p=1$ take $q_1=g_0$. Within each phase, a raw gap of $G+2p$ suffices for arbitrary intervals. Completing the two facing endpoints costs at most $2(p-1)$ sites, and we sum over all completions. We use each phase marginal at the actual location of the event. All lengths below count raw sites unless stated otherwise.
+
+\begin{lemma}[Buffers and local conditional laws]\label{lem:buffers}
+Fix $L\ge G+2p$ divisible by $p$. Pad a core by $L$ sites on each side. Let $s$ be the phase at the actual core start, $W$ a supported core word and $E$ the two exteriors beyond the buffers. Then
+\[
+  \ell P_s(W)\le P_s(W\mid E)\le U P_s(W)\quad\text{a.s.}
+\]
+with $\ell=c^2/C$ and $U=C^2/c$. Given $W$, either exterior law is dominated by $C$ times its unconditional phase law.
+\end{lemma}
+\begin{proof}
+For left and right cylinder events $A,B$ in the two exteriors, apply \eqref{eq:qp} twice, first to $A$ and the event $W\cap B$ and then to $W,B$. The event $W\cap B$ is such a cylinder event with unspecified intervening positions. Apply \eqref{eq:qp} once more to $A,B$ in the denominator. This bounds
+\[
+ \frac{P_s(A\cap W\cap B)}{P_s(A\cap B)P_s(W)}
+ \quad\text{by}\quad c^2/C\ \text{and}\ C^2/c.
+\]
+Apply these inequalities on positive-mass rectangular atoms of finite exterior windows and pass to the full exterior by martingale convergence \cite[Th.~4.6.8]{Durrett}. A single application of the upper product inequality gives the one-sided bound.
+\end{proof}
+
+The factor $p$ in $P_s(A)\le pP(A)$ compares \emph{unconditioned} marginals. Once a core $W$ is given, we first bound $P_s(A\mid W)$ by a phase-independent quantity in each phase supporting $W$ and then average with the posterior weights
+\[
+ P(A\mid W)=\sum_{s:P_s(W)>0}\frac{P_s(W)}{pP(W)}P_s(A\mid W).
+\]
+These weights can be arbitrarily small, so a factor $p$ need not control a single conditional probability relative to the mixture.
+
+\begin{lemma}[Retained product law and outward tests]\label{lem:tracecomparisons}
+There is a constant $K\ge1$ such that
+\[
+ K^{-1}Q(u)Q(v)\le Q(uv)\le KQ(u)Q(v).
+\]
+Fix a phase and condition on any supported raw probe word. Skip a deterministic number $o\ge0$ of survivors outward from either probe boundary and read the next $k$ survivors in that direction in the infinite exterior. The probability of reading $z$ is at most $K_1Q(z)$ on the right and $K_1Q^{\leftarrow}(z)$ on the left, where $Q^{\leftarrow}(z)=Q(z^R)$ and $z^R$ denotes reversal. The constant $K_1$ is uniform in the phase, probe, offset and length. At a fixed raw window of length $n$ and phase $s$,
+\begin{equation}\label{eq:dominance}
+  P_{s,Y_n}(y)\le p Q(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If only one letter occurs, both comparison constants can be taken as one. Otherwise, fix a nonempty retained prefix $u$ and resolve its last survivor's raw position and the phase. The future mask remains independent. For each $g=G+2p,\ldots,G+3p-1$, force the next $g$ raw sites to be deleted. By \eqref{eq:qp} the conditional probability of seeing $v$ next is at least $cd^g$ times the unconditioned trace probability of $v$ in the phase starting just beyond those sites. The $p$ choices of $g$ cover all phases. Averaging the lower bounds gives at least $cd^{G+3p}Q(v)$, even though the forced-deletion events overlap. Averaging over the resolved position and phase proves the lower product bound. The empty prefix is immediate. Iteration now gives positive probability to every $Q$ cylinder.
+
+For the upper bound take $g=G+2p$ and split according to the number $j$ of survivors in the first $g$ raw sites beyond the probe on the right. For each $j$, split the test word as $z=vw$ with $|v|=\min\{k,(j-o)_+\}$. The suffix $w$ must occur at offset $(o-j)_+$ in the trace starting after those $g$ sites. Drop the restrictions on $j$ and $v$. The separated upper bound first removes the probe conditioning at cost $C$. Passing from the resulting phase marginal to the stationary marginal costs at most $p$. By retained stationarity, the contribution is thus at most $CpQ(w)$. The lower product bound and $\min_{|v|\le g}Q(v)>0$ give $Q(w)\le\mathrm{const}\cdot Q(z)$, including $w$ empty. Sum over $0\le j\le g$. Reversing time proves the leftward bound, since geometric sampling of the reversed source gives $Q^{\leftarrow}$. Taking offset zero after resolving the last survivor of a retained prefix proves the upper product bound.
+
+Finally, under the stationary raw law the first $k$ symbols in the infinite future trace have distribution $Q$; independent geometric waiting for the first survivor shifts a stationary raw process by an independent amount. The event that the $n$-window yields a particular word $y$ implies the corresponding prefix event of that infinite trace. Then condition on a phase of mass $1/p$, proving \eqref{eq:dominance}.
+\end{proof}
+
+\begin{lemma}[Total ergodicity on the phase grid]\label{lem:toterg}
+An ergodic law satisfying \eqref{eq:qp} is ergodic under every positive power of its shift. The same holds for the stationary block shift on an ergodic phase that satisfies the stated comparison.
+\end{lemma}
+\begin{proof}
+For any $a\ge1$, approximate an event invariant under the $a$th power and its complement by finite cylinders. Translate the first approximants to the remote past and the second to the remote future by multiples of $a$. Invariance preserves the errors, so \eqref{eq:qp} in the limit bounds zero below by $c$ times the product of their probabilities. Thus one has probability zero. The same proof applies to the phase block shift.
+\end{proof}
+
+A final elementary fact used below is that moving the endpoints of a raw window by at most $p$ changes its block mutual information by a bounded amount. Appending a segment of length $j$ at either end increases the information by at most $j$ bits and decreases it by at most $\log_2(j+1)$ bits. For the upper bound, reveal the two traces separately and use conditional independence of the masks given the input and subadditivity of output entropy. For the lower bound, the original trace alone carries its original information, and hiding the split costs at most the entropy of the appended trace length. Comparing two phases by a shift of at most $p-1$ sites, followed by appending or trimming, gives $I(P_{s,n};W_n)=I(P_n;W_n)+O(p+\log(p+1))$: the finite mixture over phases changes the average block information by a term between zero and $\log_2 p$. Thus every phase has the same limiting rate.

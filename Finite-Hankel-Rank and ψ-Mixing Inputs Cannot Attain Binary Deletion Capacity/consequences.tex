@@ -1,0 +1,45 @@
+\section{Uniform versions and near-capacity sources}\label{sec:quant}
+The exclusions concern fixed subclasses. The following consequences make the relevant quantifier order explicit.
+
+\begin{theorem}[Uniform exclusion for consistent nonstationary finite-rank sources]\label{th:nonstat}
+Fix an integer $s\ge1$ and $0<d<1$. For each $n$ let $P^{(n)}$ be a law on a one-sided infinite binary sequence, with word probabilities given by its prefix marginals. The laws may vary with $n$ and need not be stationary. Assume that their full real word Hankel matrices all have rank at most $s$. Then
+\[
+  \limsup_{n\to\infty}\frac1n I(P^{(n)}_n;W_n)
+  \le \max_{\substack{P\ {\rm stationary}\\\rank\mathcal H(P)\le s}} R(P)
+  =C(d)-\kappa_{s,d}
+\]
+where $\kappa_{s,d}$ is the optimal gap from Theorem~\ref{th:rank}. In particular a single fixed nonstationary finite-rank source cannot attain capacity by its prefix information rate.
+\end{theorem}
+\begin{proof}
+For each $n$ average the first $n$ shift-pushforwards of $P^{(n)}$, obtaining $\overline P_n=\frac1n\sum_{t=0}^{n-1}S_\#^t P^{(n)}$. If $P^{(n)}(w)=\alpha M_w\beta$, the shifted law has the same word matrices and initial row $\alpha M^t$ with $M=M_0+M_1$; this identity is obtained by summing $t$ unspecified symbols. Their average thus still has rank at most $s$, even though these matrices may change with $n$. The total variation norm of the signed shift defect of the average is at most $2/n$ because the sum telescopes. Choose a subsequence realizing the limsup in the statement, then take a further weakly convergent subsequence of $\overline P_n$. Its limit $P_\star$ is stationary, and the rank bound survives by the cylinder-minor criterion. A stationary one-sided law extends to a two-sided stationary law with the same word probabilities.
+
+For any fixed $m$, tile the $n$ raw sites by whole $m$-blocks for each of the $m$ offsets modulo $m$, with at most two edge fragments. Revealing the output cuts gives an upper bound by the sum of the segment mutual informations; the two edge fragments cost at most $2m$ bits in the bound. On summing over the $m$ tilings, every full block start between $0$ and $n-m$ occurs once. Extending the sum to all $0\le t<n$ only adds nonnegative terms because the original law is defined on a full one-sided sequence. By concavity of $I(\cdot;W_m)$ in its input law, this gives
+\[
+ \frac1n I(P^{(n)}_n;W_n)
+ \le \frac{2m}{n}
+       +\frac1{mn}\sum_{t=0}^{n-1}I((S_\#^t P^{(n)})_m;W_m)
+ \le \frac{2m}{n}+\frac1m I((\overline P_n)_m;W_m).
+\]
+Fix $m$, pass to the chosen subsequence by continuity of finite-block information, and take the infimum over $m$. The result follows from Theorem~\ref{th:rank}. This argument uses a consistent infinite extension of each input with the common rank bound. A rank bound on a finite truncation alone does not supply that hypothesis.
+\end{proof}
+
+\begin{corollary}[Uniform gap for a common relative bound]\label{cor:qbgap}
+Fix $0<d<1$, a raw gap $g_0$, and common constants $0<c\le C<\infty$ in \eqref{eq:qp}. Among all stationary laws satisfying these same bounds, the supremum of $R(P)$ is strictly below $C(d)$ (unless the class is empty). In particular, if $P_j$ are stationary $\psi$-mixing laws with $R(P_j)\to C(d)$, the least gap at which $\psi_{P_j}$ falls below a prescribed fixed $0<\eta<1$ tends to infinity.
+\end{corollary}
+\begin{proof}
+The cylinder inequalities of \eqref{eq:qp} are weakly closed, even when either cylinder probability vanishes, and hence define a compact family. Any law in the family is ergodic: if it had a nontrivial invariant event, that event could be realized in the remote past and its complement in the remote future modulo the law, by shifting approximating cylinders as in Section~\ref{sec:rank}. The lower comparison for those separated events would give a strictly positive intersection, which is impossible. Theorem~\ref{th:comparison} thus excludes every member and upper semicontinuity attains the restricted maximum below capacity. If the asserted least gaps stayed bounded along a subsequence, take a common bound for the gaps and $c=1-\eta$, $C=1+\eta$; the family would have a positive rate gap, a contradiction.
+\end{proof}
+
+Write $\Delta_s(d)=\kappa_{s,d}$ for the gap at rank bound $s$. For every $m\ge1$,
+\[
+  0<\Delta_{m2^m}(d)\le\frac{H(\operatorname{Bin}(m,r))}{m}.
+\]
+Indeed, the stationary input built from i.i.d.\ optimal blocks in Section~\ref{sec:rank} has a hidden state consisting of the current block and coordinate within it, so has rank at most $m2^m$. Given the phase, the separate complete-block traces carry their optimized mutual information. For another finite-state encoding using prefixes, see \cite[preprint, App.~B]{Tal}. As in \cite[preprint, Sec.~VIII]{FD}, hiding the internal block lengths costs at most $H(\operatorname{Bin}(m,r))$ per block, plus negligible edge and phase effects in the rate. The maximum length-$m$ mutual information is at least $mC(d)$ by subadditivity.
+
+The classes are nested as $s$ grows, so $\Delta_s(d)$ is nonincreasing. The displayed upper bound tends to zero since $H(\operatorname{Bin}(m,r))\le\log_2(m+1)$. Hence $\inf_{s\ge1}\kappa_{s,d}=0$ for every fixed $0<d<1$. Similarly, no single positive gap covers all $\psi$-mixing laws. Li and Tan construct Markov approximations with irreducible aperiodic context chains \cite[preprint, Th.~3.1 and proof of Cor.~3.3]{LiTan}. Such finite chains have exponentially decaying relative error \cite[Th.~3.1]{Bradley}.
+
+For a direct approximation argument, mix an attaining stationary law with a small positive weight of fair independent bits. By affinity this gives a full-support law $P$ of rate arbitrarily close to capacity. Its stationary order-$m$ Markov approximation $F$ matches $P$ on $(m+1)$-words, has a strictly positive $m$-step context transition matrix and satisfies $h(F)=H_P(X_{m+1}\mid X_1^m)\ge h(P)$, where $h$ denotes entropy rate. Reveal the output lengths of consecutive $m$-blocks and bound the conditional entropy of the raw word by the sum of the individual block conditional entropies plus the cost of the lengths. Dividing by the window size gives
+\[
+ R(F)\ge h(P)-\frac{H(P_m)-I(P_m;W_m)+H(b_m)}{m}.
+\]
+The right side tends to $R(P)$, proving the approximation with irreducible aperiodic context chains.
