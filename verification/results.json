@@ -1,0 +1,129 @@
+{
+  "environment": "Google Colab CPU, x86_64 Linux",
+  "lean": "4.33.1",
+  "source_manifest_sha256": "1d4bc22750d66425f4eef5245eb74c91d46d58a9e2875a015e8b01485bc3d7be",
+  "source_input_count": 237,
+  "export_audit": {
+    "checked_named_roots": 2276,
+    "all_named_constants": 59207,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations_counted_excluding_inductives_and_quotients": 56092
+  },
+  "coverage_and_negative_control": {
+    "named_roots": 2276,
+    "lean4lean_logged_roots": 2276,
+    "module_files": 234,
+    "counts": {
+      "inductive": 1004,
+      "types": 1004,
+      "ctors": 1101,
+      "recs": 1006,
+      "def": 11325,
+      "thm": 44718,
+      "axiom": 3,
+      "quot": 4,
+      "opaque": 46
+    },
+    "changed_lines": 1,
+    "mutation": {
+      "line": 7683744,
+      "theorem": "BDC.Paper.cyclic_nonattainment",
+      "original_value": 7277775,
+      "corrupt_value": 6049536
+    },
+    "valid_sha256": "8e7b9ac65499840f3bd66b2b9c8ab3095e566fabe8657af0a4f15c53bc2f0f19",
+    "invalid_sha256": "d6c4d32f02ba9ac612158215662f8b3239b988cce6b8979e289b5ae8f94a45a0",
+    "lean4lean_acceptance": "checked 57097 declarations",
+    "con_leche_acceptance": "con-leche: accepted 57100 declarations (--verified)"
+  },
+  "checkers": {
+    "Lean kernel (export replay)": {
+      "valid": {
+        "start_utc": "2026-12-12T23:44:43.647898+00:00",
+        "finish_utc": "2026-12-13T00:05:51.260758+00:00",
+        "exit_code": 0
+      },
+      "invalid": {
+        "start_utc": "2026-12-13T00:05:51.262748+00:00",
+        "finish_utc": "2026-12-13T00:22:44.755674+00:00",
+        "exit_code": 1
+      }
+    },
+    "Nanoda": {
+      "valid": {
+        "start_utc": "2026-12-13T00:29:15.855085+00:00",
+        "finish_utc": "2026-12-13T00:32:20.242652+00:00",
+        "exit_code": 0
+      },
+      "invalid": {
+        "start_utc": "2026-12-13T00:32:20.243311+00:00",
+        "finish_utc": "2026-12-13T00:36:03.609690+00:00",
+        "exit_code": 101
+      }
+    },
+    "Lean4Lean": {
+      "valid": {
+        "start_utc": "2026-12-13T00:22:44.756943+00:00",
+        "finish_utc": "2026-12-13T00:33:34.498569+00:00",
+        "exit_code": 0
+      },
+      "invalid": {
+        "start_utc": "2026-12-13T00:33:34.503434+00:00",
+        "finish_utc": "2026-12-13T00:38:27.099598+00:00",
+        "exit_code": 1
+      }
+    },
+    "con-leche": {
+      "valid": {
+        "start_utc": "2026-12-13T00:24:53.927629+00:00",
+        "finish_utc": "2026-12-13T00:27:38.435230+00:00",
+        "exit_code": 0
+      },
+      "invalid": {
+        "start_utc": "2026-12-13T00:27:38.435906+00:00",
+        "finish_utc": "2026-12-13T00:29:15.849538+00:00",
+        "exit_code": 1
+      }
+    }
+  },
+  "components": {
+    "lean": {
+      "repository": "https://github.com/leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+    },
+    "leanchecker": {
+      "repository": "https://github.com/leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+    },
+    "Nanoda": {
+      "repository": "https://github.com/ammkrn/nanoda_lib",
+      "commit": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+      "sha256": "cc78c994279e181512c640b40bf61572a4568d860ea76a492fff000b82a7c558"
+    },
+    "lean4export": {
+      "repository": "https://github.com/leanprover/lean4export",
+      "commit": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+      "sha256": "805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5"
+    },
+    "lean4lean": {
+      "repository": "https://github.com/digama0/lean4lean",
+      "commit": "f38a4509971938efcad3474120b64c9b54dcde88",
+      "sha256": "6efcacc0f7c5037c52d804fcfdcbbe942f2bb7689a1aa09fbc7f9f954499b5a1"
+    },
+    "con-leche": {
+      "repository": "https://github.com/leanprover/con-leche",
+      "commit": "1b8e4fc303b165f592d9db11b93bb9dae0224013",
+      "sha256": "520f856bec19859f4d3d5e59aee931118829c71ba851cd20cc69ab37121935a8"
+    },
+    "mathlib": {
+      "repository": "https://github.com/leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+    }
+  }
+}
